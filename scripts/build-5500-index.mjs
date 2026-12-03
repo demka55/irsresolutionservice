@@ -42,6 +42,10 @@ import { pipeline } from 'node:stream/promises';
 import { zipEntryStream, csvRows, resolveColumns, printColumnReport } from './lib/zipcsv.mjs';
 import { FONTS, SITE_CSS, HEADER_HTML, FOOTER_HTML } from './lib/chrome.mjs';
 import { SEARCH_CSS, SEARCH_JS, searchBody } from './lib/search-page.mjs';
+import {
+  makeTemplates, WELFARE_CODES, TOOL_CSS, titleCase, esc, fmtInt, fmtUsd,
+  expandPayload,
+} from './lib/page-template.mjs';
 
 /* ------------------------------------------------------------------ config */
 
@@ -58,18 +62,22 @@ const BASE = arg('base', '/form-5500-benefits-lookup').replace(/\/$/, '');
 const ORIGIN = arg('origin', 'https://irsresolutionservice.com').replace(/\/$/, '');
 const CACHE = path.resolve(arg('cache', '.cache/dol5500'));
 const MIN_PARTICIPANTS = parseInt(arg('min-participants', '0'), 10);
-/** 0 means "no cap — generate everything". */
-const cap = (v) => (v === 0 ? Infinity : v);
+/** "all" means no cap. A plain 0 means zero — never "everything". */
+const cap = (v) => (String(v).toLowerCase() === 'all' ? Infinity : parseInt(v, 10) || 0);
 
-const PRERENDER = cap(parseInt(arg('prerender', '0'), 10));        // 0 = every employer
-const CARRIER_PAGES = cap(parseInt(arg('carrier-pages', '0'), 10));  // 0 = every carrier
-const CARRIER_EMPLOYERS = cap(parseInt(arg('carrier-employers', '500'), 10));
-const CARRIER_LIST = cap(parseInt(arg('carrier-list', '500'), 10));
-const CARRIER_PAGE_ROWS = cap(parseInt(arg('carrier-page-rows', '250'), 10));
-const DIRECTORY_ROWS = cap(parseInt(arg('directory-rows', '1000'), 10));
-const EMPLOYER_CARRIERS = cap(parseInt(arg('employer-carriers', '12'), 10));
+const PRERENDER = cap(arg('prerender', '500'));
+const CARRIER_PAGES = cap(arg('carrier-pages', '100'));
+const MIN_CARRIER_EMPLOYERS = parseInt(arg('min-carrier-employers', '3'), 10);
+/** Employer URLs to put in the sitemap. On-demand pages exist whether or not
+ *  they are listed; listing them invites Google to crawl all of them. */
+const SITEMAP_EMPLOYERS = cap(arg('sitemap-employers', '0'));
+const CARRIER_EMPLOYERS = cap(arg('carrier-employers', '500'));
+const CARRIER_LIST = cap(arg('carrier-list', '100'));
+const CARRIER_PAGE_ROWS = cap(arg('carrier-page-rows', '250'));
+const DIRECTORY_ROWS = cap(arg('directory-rows', '1000'));
+const EMPLOYER_CARRIERS = cap(arg('employer-carriers', '12'));
 const SHARD_MAX = parseInt(arg('shard-max', '1200'), 10);       // employers per shard file
-const SHARD_MAX_DEPTH = parseInt(arg('shard-depth', '4'), 10);  // longest prefix key
+const SHARD_MAX_DEPTH = parseInt(arg('shard-depth', '5'), 10);  // longest prefix key
 
 /** Display limits handed to the client through meta.json. */
 const UI = {
@@ -85,6 +93,10 @@ const ALLOW_DOWNLOAD = !flag('no-download');
 
 const OUT_DATA = path.join(SITE, BASE.replace(/^\//, ''), 'data');
 const OUT_PAGES = path.join(SITE, BASE.replace(/^\//, ''), 'company');
+
+// The on-demand function imports the same renderer, so a page built here and
+// a page rendered on request are identical.
+const { pageShell, employerPageHtml } = makeTemplates({ base: BASE, origin: ORIGIN });
 
 const DOL_BASE = 'https://askebsa.dol.gov/FOIA%20Files';
 const url5500 = `${DOL_BASE}/${YEAR}/Latest/F_5500_${YEAR}_Latest.zip`;
@@ -136,30 +148,10 @@ const SPEC_SCH_A = {
   bPpo: ['WLFR_BNFT_PPO_IND', /BNFT_PPO/],
   bIndemnity: ['WLFR_BNFT_INDEMNITY_IND', /INDEMNITY/],
   bOther: ['WLFR_BNFT_OTHER_IND', /BNFT_OTHER_IND/],
-  bOtherText: ['WLFR_BNFT_OTHER_TEXT', /BNFT_OTHER_TEXT/],
+  bOtherText: ['WLFR_TYPE_BNFT_OTH_TEXT', 'WLFR_BNFT_OTHER_TEXT', /^WLFR.*OTH.*TEXT$/, /BNFT_OTH(ER)?_TEXT/],
 };
 
 /** Form 5500 line 8b welfare benefit feature codes. */
-export const WELFARE_CODES = {
-  '4A': 'Health (other than dental or vision)',
-  '4B': 'Life insurance',
-  '4C': 'Supplemental unemployment',
-  '4D': 'Dental',
-  '4E': 'Vision',
-  '4F': 'Temporary disability (accident and sickness)',
-  '4G': 'Prepaid legal',
-  '4H': 'Long-term disability',
-  '4I': 'Severance pay',
-  '4J': 'Apprenticeship and training',
-  '4K': 'Scholarship (funded)',
-  '4L': 'Death benefits (not life insurance)',
-  '4P': 'Taft-Hartley housing assistance',
-  '4Q': 'Other',
-  '4R': 'Will not file next plan year',
-  '4S': 'Stopped filing in an earlier year',
-  '4T': '10-or-more-employer plan (419A(f)(6))',
-  '4U': 'Collectively bargained arrangement (419A(f)(5))',
-};
 
 /** Short keys used in the JSON payload, expanded by the client. */
 const BENEFIT_KEYS = {
@@ -188,10 +180,6 @@ const STOP_TOKENS = new Set([
   'pc', 'pllc', 'assoc', 'associates', 'association',
 ]);
 
-const titleCase = (s) =>
-  s.toLowerCase().replace(/\b([a-z])([a-z'’-]*)/g, (_, a, b) => a.toUpperCase() + b)
-    .replace(/\b(Llc|Llp|Lp|Inc|Pllc|Pc|Pa|Usa|Us|Hmo|Ppo|Ein)\b/g, (m) => m.toUpperCase());
-
 const cleanName = (s) =>
   (s || '').replace(/\s+/g, ' ').replace(/[.,;:]+$/, '').trim();
 
@@ -214,14 +202,6 @@ const isYes = (v) => {
   const s = String(v ?? '').trim().toUpperCase();
   return s === '1' || s === 'Y' || s === 'YES' || s === 'X' || s === 'TRUE';
 };
-
-const esc = (s) =>
-  String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-
-const fmtInt = (n) => (n ? n.toLocaleString('en-US') : '0');
-const fmtUsd = (n) =>
-  n ? '$' + Math.round(n).toLocaleString('en-US') : '—';
 
 function parseWelfareCodes(raw) {
   // DOL packs these as a run-together string: "4A4B4D4E"
@@ -633,6 +613,51 @@ async function writeShards(employers) {
 }
 
 /**
+ * Carrier names are stored exactly as each employer typed them, so one insurer
+ * appears many times: "AETNA LIFE INSURANCE COMPANY", "AETNA LIFE INS CO",
+ * "AETNA LIFE INSURANCE CO.". This collapses those into one.
+ *
+ * Deliberately conservative: it only expands standard abbreviations and drops
+ * corporate suffixes. It never drops a distinguishing word, so "BLUE CROSS
+ * BLUE SHIELD OF MICHIGAN" and "... OF TEXAS" stay separate, as they must.
+ */
+const CARRIER_ABBREV = [
+  [/\bINS\b/g, 'INSURANCE'],
+  [/\bINSUR\b/g, 'INSURANCE'],
+  [/\bASSUR\b/g, 'ASSURANCE'],
+  [/\bCO\b/g, 'COMPANY'],
+  [/\bCOS\b/g, 'COMPANY'],
+  [/\bCORP\b/g, 'CORPORATION'],
+  [/\bMUT\b/g, 'MUTUAL'],
+  [/\bNATL\b/g, 'NATIONAL'],
+  [/\bNATIONWIDE\b/g, 'NATIONWIDE'],
+  [/\bAMER\b/g, 'AMERICA'],
+  [/\bHLTH\b/g, 'HEALTH'],
+  [/\bLF\b/g, 'LIFE'],
+  [/\bGRP\b/g, 'GROUP'],
+  [/\bSVCS?\b/g, 'SERVICES'],
+  [/\bPLN\b/g, 'PLAN'],
+  [/\bOF THE\b/g, 'OF'],
+];
+
+function carrierKey(name) {
+  let k = String(name || '').toUpperCase()
+    .replace(/&/g, ' AND ')
+    .replace(/[^A-Z0-9 ]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .replace(/^THE /, '');
+  for (const [re, to] of CARRIER_ABBREV) k = k.replace(re, to);
+  // Trailing corporate forms carry no meaning; strip them repeatedly.
+  let prev;
+  do {
+    prev = k;
+    k = k.replace(/ (INC|INCORPORATED|LLC|LLP|LP|LTD|PC|PA|USA|US|THE)$/,'').trim();
+  } while (k !== prev);
+  return k.replace(/\s+/g, ' ').trim() || String(name || '').toUpperCase();
+}
+
+/**
  * The reverse index: carrier -> the employers that named it.
  *
  * This is the direction that answers "which companies use Aetna?", which no
@@ -647,7 +672,7 @@ function buildCarrierIndex(employers) {
     const here = new Map();
     for (const p of e.plans) {
       for (const c of p.contracts) {
-        const k = normKey(c.carrier);
+        const k = carrierKey(c.carrier);
         let h = here.get(k);
         if (!h) { h = { name: c.carrier, types: new Set(), covered: 0, premium: 0, plans: 0 }; here.set(k, h); }
         h.plans++;
@@ -661,9 +686,10 @@ function buildCarrierIndex(employers) {
       let a = agg.get(k);
       if (!a) {
         a = { name: h.name, employers: 0, plans: 0, covered: 0, premium: 0,
-              types: {}, states: {}, list: [] };
+              types: {}, states: {}, list: [], spellings: new Map() };
         agg.set(k, a);
       }
+      a.spellings.set(h.name, (a.spellings.get(h.name) || 0) + 1);
       a.employers++;
       a.plans += h.plans;
       a.covered += h.covered;
@@ -683,7 +709,17 @@ function buildCarrierIndex(employers) {
   const used = new Set();
   const all = [...agg.values()].sort((a, b) => b.employers - a.employers);
   for (const a of all) {
+    // Display the fullest legal name, not the most abbreviated one — but only
+    // among spellings a real share of employers used, so a stray long string
+    // ("... ATTN BILLING DEPT") can't win.
+    const all = [...a.spellings.entries()];
+    const floor = Math.max(1, a.employers * 0.1);
+    const pool = all.filter(([, n]) => n >= floor);
+    const best = (pool.length ? pool : all)
+      .sort((x, y) => y[0].length - x[0].length || y[1] - x[1])[0];
+    a.name = best ? best[0] : a.name;
     a.display = titleCase(a.name);
+    a.variants = a.spellings.size;
     let base = slugify(a.name);
     let slug = base;
     let n = 2;
@@ -732,176 +768,8 @@ async function writeCarrierShards(carriers, limit, perCarrier) {
 /* ------------------------------------------------- pre-rendered HTML pages */
 
 /** Tool-specific styles, layered on top of the site stylesheet. */
-const TOOL_CSS = `
-.bx-facts{display:flex;flex-wrap:wrap;gap:1px;background:var(--cream-dark);border:1px solid var(--cream-dark);border-radius:6px;overflow:hidden;margin:0 0 2rem}
-.bx-fact{background:var(--white);padding:0.9rem 1.1rem;flex:1 1 155px}
-.bx-fact dt{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-muted);margin:0 0 .25rem;font-weight:700}
-.bx-fact dd{margin:0;font-family:var(--serif);font-size:1.4rem;font-weight:700;color:var(--ink);line-height:1.15}
-.bx-fact dd.sm{font-family:var(--sans);font-size:15px;font-weight:600}
-.bx-chip{display:inline-block;background:var(--cream-warm);border:1px solid var(--cream-dark);border-radius:3px;padding:2px 9px;font-size:12.5px;margin:0 4px 4px 0;color:var(--ink-soft);white-space:nowrap}
-.bx-chip.k{background:var(--gold-muted);border-color:#e4d6ae;color:var(--gold-dim);font-weight:600}
-.bx-tw{overflow-x:auto;border:1px solid var(--cream-dark);border-radius:6px;background:var(--white);margin:.6rem 0 1.4rem}
-table.bx-t{width:100%;border-collapse:collapse;min-width:560px}
-table.bx-t th{background:var(--ink);color:var(--white);font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;padding:10px 14px;text-align:left;white-space:nowrap}
-table.bx-t td{padding:10px 14px;border-bottom:1px solid var(--cream-dark);font-size:15px;color:var(--ink-soft);vertical-align:top;line-height:1.5}
-table.bx-t tr:last-child td{border-bottom:none}
-table.bx-t td.n,table.bx-t th.n{text-align:right}
-table.bx-t td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
-table.bx-t td.carrier{font-weight:600;color:var(--ink)}
-.bx-plan{font-family:var(--serif);font-size:1.2rem;font-weight:600;color:var(--ink);margin:1.75rem 0 .15rem}
-.bx-planmeta{font-size:13.5px;color:var(--ink-muted);margin:0 0 .6rem}
-.bx-crumbs{font-size:13.5px;color:var(--ink-muted);margin:0 0 1.25rem}
-.bx-crumbs a{color:var(--gold-dim);text-decoration:none;font-weight:600}
-.bx-none{color:var(--ink-muted);font-style:italic}
-`;
 
-const pageShell = ({ title, desc, canonical, jsonLd, body, extraCss = '', script = '' }) => `<!doctype html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
-<title>${esc(title)}</title>
-<meta name="description" content="${esc(desc)}">
-<link rel="canonical" href="${esc(canonical)}">
-<meta property="og:type" content="article">
-<meta property="og:title" content="${esc(title)}">
-<meta property="og:description" content="${esc(desc)}">
-<meta property="og:url" content="${esc(canonical)}">
-<meta property="og:site_name" content="IRS Resolution Service">
-${FONTS}
-<link rel="stylesheet" href="${BASE}/assets/bx.css">
-${extraCss ? `<style>${extraCss}</style>` : ''}
-${jsonLd.map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('\n')}
-</head>
-<body>
-${HEADER_HTML}
-${body}
-${FOOTER_HTML}
-${script ? `<script>${script}</script>` : ''}
-</body>
-</html>`;
 
-function employerPageHtml(e, meta) {
-  const url = `${ORIGIN}${BASE}/company/${e.slug}`;
-  const loc = [e.city && titleCase(e.city), e.state].filter(Boolean).join(', ');
-  const totalCovered = e.plans.reduce(
-    (s, p) => s + p.contracts.reduce((t, c) => Math.max(t, c.covered), 0), 0);
-  const totalPremium = e.plans.reduce(
-    (s, p) => s + p.contracts.reduce((t, c) => t + c.premium, 0), 0);
-
-  const title = `${e.name} Employee Benefits: Carriers & Plans (Form 5500, ${meta.year})`;
-  const desc =
-    `${e.name}${loc ? ` of ${loc}` : ''} reported ${fmtInt(e.participants)} plan participants ` +
-    `and ${e.carriers.length} insurance ${e.carriers.length === 1 ? 'carrier' : 'carriers'} ` +
-    `on its ${meta.year} Form 5500${e.benefitTypes.length ? `, covering ${e.benefitTypes.slice(0, 4).join(', ')}` : ''}.`;
-
-  const planBlocks = e.plans.map((p) => {
-    const rows = p.contracts.length
-      ? p.contracts.map((c) => `
-        <tr>
-          <td class="carrier">${esc(titleCase(c.carrier))}${c.naic ? `<br><span style="font-weight:400;color:var(--ink-muted);font-size:12.5px">NAIC ${esc(c.naic)}</span>` : ''}</td>
-          <td>${c.types.length ? c.types.map((t) => `<span class="bx-chip">${esc(t)}</span>`).join('') : '<span class="bx-none">not specified</span>'}${c.otherText ? `<br><span style="color:var(--ink-muted);font-size:12.5px">${esc(c.otherText)}</span>` : ''}</td>
-          <td class="n">${c.covered ? fmtInt(c.covered) : '—'}</td>
-          <td class="n">${fmtUsd(c.premium)}</td>
-        </tr>`).join('')
-      : `<tr><td colspan="4" class="bx-none">No Schedule A insurance contract reported for this plan — typically a self-funded plan.</td></tr>`;
-
-    return `
-    <h3 class="bx-plan">${esc(p.planName || 'Welfare benefit plan')}${p.planNum ? ` <span style="font-family:var(--sans);font-size:14px;color:var(--ink-muted);font-weight:400">· plan ${esc(p.planNum)}</span>` : ''}</h3>
-    <p class="bx-planmeta">${fmtInt(p.participants)} participants${p.planYearEnd ? ` · plan year ending ${esc(p.planYearEnd)}` : ''}</p>
-    <p style="margin:0 0 .5rem">${p.codes.map((c) => `<span class="bx-chip">${esc(c)} ${esc(WELFARE_CODES[c] || '')}</span>`).join('')}</p>
-    <div class="bx-tw"><table class="bx-t">
-      <thead><tr><th>Insurance carrier</th><th>Benefits covered</th><th class="n">Persons covered</th><th class="n">Premiums</th></tr></thead>
-      <tbody>${rows}</tbody>
-    </table></div>`;
-  }).join('');
-
-  const body = `
-<section class="notice-hero">
-  <div class="notice-hero-inner">
-    <div class="notice-eyebrow">Form 5500 Benefits Lookup · Form Year ${meta.year}</div>
-    <p class="bx-crumbs"><a href="${BASE}/">Form 5500 Benefits Lookup</a> → ${esc(e.name)}</p>
-    <div class="notice-code-display" style="font-size:clamp(1.75rem,4.5vw,2.75rem)">${esc(e.name)}</div>
-    <h1>Which insurance carriers run this employer's health, dental, vision, life and disability benefits — as reported on its ${meta.year} Form 5500 and Schedule A filings with the U.S. Department of Labor</h1>
-    <div class="direct-answer"><p><strong>In short:</strong> ${esc(e.name)}${loc ? ` of ${esc(loc)}` : ''} reported <strong>${fmtInt(e.participants)} plan participants</strong> across ${fmtInt(e.plans.length)} welfare benefit ${e.plans.length === 1 ? 'plan' : 'plans'}${e.carriers.length ? `, naming <strong>${fmtInt(e.carriers.length)} insurance ${e.carriers.length === 1 ? 'carrier' : 'carriers'}</strong> on Schedule A` : ', with no insurance contracts reported on Schedule A'}. Health coverage appears to be <strong>${esc(e.funding)}</strong>.</p></div>
-  </div>
-</section>
-
-<div class="notice-body">
-  <dl class="bx-facts">
-    <div class="bx-fact"><dt>Plan participants</dt><dd>${fmtInt(e.participants)}</dd></div>
-    <div class="bx-fact"><dt>Carriers reported</dt><dd>${fmtInt(e.carriers.length)}</dd></div>
-    ${totalCovered ? `<div class="bx-fact"><dt>Persons covered</dt><dd>${fmtInt(totalCovered)}</dd></div>` : ''}
-    ${totalPremium ? `<div class="bx-fact"><dt>Premiums paid</dt><dd>${fmtUsd(totalPremium)}</dd></div>` : ''}
-    <div class="bx-fact"><dt>Health funding</dt><dd class="sm">${esc(e.funding)}</dd></div>
-    ${e.ein ? `<div class="bx-fact"><dt>EIN</dt><dd class="sm" style="font-variant-numeric:tabular-nums">${esc(e.ein)}</dd></div>` : ''}
-    ${loc ? `<div class="bx-fact"><dt>Location</dt><dd class="sm">${esc(loc)}</dd></div>` : ''}
-  </dl>
-
-  <div class="section">
-    <h2>Benefit plans and insurance contracts</h2>
-    ${planBlocks}
-  </div>
-
-  ${e.carriers.length ? `<div class="section">
-    <h2>Carriers used by ${esc(e.name)}</h2>
-    <p>${e.carriers.map((c) => `<span class="bx-chip k">${esc(titleCase(c))}</span>`).join('')}</p>
-  </div>` : ''}
-
-  <div class="insider">
-    <div class="insider-label">How to read this</div>
-    <p>A plan that reports a health benefit but files no Schedule A health contract is almost always self-funded — it pays claims from its own assets and hires an administrator. The absence of a carrier is information, not a gap.</p>
-  </div>
-
-  <div class="cta-box">
-    <h2>Filed this Form 5500 late?</h2>
-    <p>A late Form 5500 draws penalties from two agencies at once — up to $250 a day from the IRS and up to $2,739 a day from the DOL. Two voluntary programs close the moment either one assesses.</p>
-    <a class="cta-btn" href="/form-5500-ez-late-filing-penalty">See the penalties and the fix →</a>
-  </div>
-
-  <div class="section">
-    <h2>Source</h2>
-    <p>U.S. Department of Labor, Employee Benefits Security Administration — <a href="https://www.dol.gov/agencies/ebsa/about-ebsa/our-activities/public-disclosure/foia/form-5500-datasets" target="_blank" rel="noopener">Form 5500 Annual Return/Report datasets</a>, form year ${meta.year} (the Form 5500 and Schedule A &ldquo;Latest&rdquo; files, joined on acknowledgement ID). Index rebuilt ${esc(meta.built.slice(0, 10))}.</p>
-    <p>Form 5500 is filed annually by private-sector employee benefit plans under ERISA. Schedule A reports each insurance contract the plan holds, naming the carrier and the benefits it covers. Figures are reproduced as filed by the employer and are not audited. <a href="${BASE}/">Search all employers →</a></p>
-  </div>
-</div>`;
-
-  const jsonLd = [
-    {
-      '@context': 'https://schema.org',
-      '@type': 'Dataset',
-      name: title,
-      description: desc,
-      url,
-      isAccessibleForFree: true,
-      license: 'https://www.usa.gov/government-works',
-      dateModified: meta.built.slice(0, 10),
-      temporalCoverage: String(meta.year),
-      spatialCoverage: 'United States',
-      publisher: { '@id': `${ORIGIN}/#organization` },
-      isBasedOn: {
-        '@type': 'Dataset',
-        name: `Form 5500 Annual Return/Report datasets, form year ${meta.year}`,
-        url: 'https://www.dol.gov/agencies/ebsa/about-ebsa/our-activities/public-disclosure/foia/form-5500-datasets',
-        creator: { '@type': 'GovernmentOrganization', name: 'U.S. Department of Labor, Employee Benefits Security Administration' },
-      },
-      about: { '@type': 'Organization', name: e.name, ...(e.ein ? { taxID: e.ein } : {}), ...(loc ? { address: loc } : {}) },
-      variableMeasured: ['insurance carrier', 'benefit type', 'persons covered', 'premiums paid', 'plan participants'],
-    },
-    {
-      '@context': 'https://schema.org',
-      '@type': 'BreadcrumbList',
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: 'Home', item: `${ORIGIN}/` },
-        { '@type': 'ListItem', position: 2, name: 'Form 5500 Benefits Lookup', item: `${ORIGIN}${BASE}/` },
-        { '@type': 'ListItem', position: 3, name: e.name, item: url },
-      ],
-    },
-  ];
-
-  return pageShell({ title, desc, canonical: url, jsonLd, body });
-}
 
 function directoryPageHtml(top, meta) {
   const url = `${ORIGIN}${BASE}/company/`;
@@ -1239,29 +1107,31 @@ async function writePages(employers, carriers, meta) {
 
   let n = 0;
   for (const e of top) {
-    await fsp.writeFile(path.join(OUT_PAGES, `${e.slug}.html`), employerPageHtml(e, meta));
+    const rec = expandPayload(employerPayload(e));
+    await fsp.writeFile(path.join(OUT_PAGES, `${e.slug}.html`), employerPageHtml(rec, meta));
     n++;
   }
+  const bySize = [...employers.values()].sort((a, b) => b.participants - a.participants);
   await fsp.writeFile(path.join(OUT_PAGES, 'index.html'),
-    directoryPageHtml(top.slice(0, DIRECTORY_ROWS), meta));
+    directoryPageHtml(bySize.slice(0, DIRECTORY_ROWS), meta));
 
   // Carrier pages — the reverse direction: "which companies use X?"
   const outCarrier = path.join(SITE, BASE.replace(/^\//, ''), 'carrier');
   await fsp.mkdir(outCarrier, { recursive: true });
-  const carrierPages = carriers.slice(0, CARRIER_PAGES);
+  const carrierPages = carriers;   // already filtered and capped by the caller
   let cn = 0;
   for (const [i, a] of carrierPages.entries()) {
     await fsp.writeFile(path.join(outCarrier, `${a.slug}.html`), carrierPageHtml(a, meta, i + 1));
     cn++;
   }
   await fsp.writeFile(path.join(outCarrier, 'index.html'),
-    carrierDirectoryHtml(carriers.slice(0, DIRECTORY_ROWS), meta));
+    carrierDirectoryHtml(carrierPages, meta));
 
   const urls = [
     `${ORIGIN}${BASE}/`,
     `${ORIGIN}${BASE}/company/`,
     `${ORIGIN}${BASE}/carrier/`,
-    ...top.map((e) => `${ORIGIN}${BASE}/company/${e.slug}`),
+    ...bySize.slice(0, SITEMAP_EMPLOYERS).map((e) => `${ORIGIN}${BASE}/company/${e.slug}`),
     ...carrierPages.map((a) => `${ORIGIN}${BASE}/carrier/${a.slug}`),
   ];
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
@@ -1270,7 +1140,9 @@ ${urls.map((u) => `  <url><loc>${u}</loc><lastmod>${meta.built.slice(0, 10)}</la
 </urlset>`;
   await fsp.writeFile(path.join(SITE, BASE.replace(/^\//, ''), 'sitemap.xml'), sitemap);
 
-  console.log(`  pages: ${fmtInt(n)} employer + ${fmtInt(cn)} carrier + 2 directories + sitemap`);
+  console.log(`  pages: ${fmtInt(n)} employer + ${fmtInt(cn)} carrier + 2 directories`);
+  console.log(`  sitemap: ${fmtInt(urls.length)} urls` +
+    (SITEMAP_EMPLOYERS ? ` (${fmtInt(Math.min(SITEMAP_EMPLOYERS, bySize.length))} employers listed)` : ''));
   return n + cn;
 }
 
@@ -1321,7 +1193,10 @@ async function main() {
   console.log(`    ${fmtInt(carriers.length)} distinct carriers`);
   await fsp.writeFile(path.join(OUT_DATA, 'carriers.json'),
     JSON.stringify(carrierLeagueTable(carriers, CARRIER_LIST)));
-  await writeCarrierShards(carriers, CARRIER_PAGES, CARRIER_EMPLOYERS);
+  const carrierPageSet = carriers
+    .filter((a) => a.employers >= MIN_CARRIER_EMPLOYERS)
+    .slice(0, CARRIER_PAGES);
+  await writeCarrierShards(carrierPageSet, Infinity, CARRIER_EMPLOYERS);
 
   const meta = {
     year: YEAR,
@@ -1347,7 +1222,7 @@ async function main() {
     },
   };
   await fsp.writeFile(path.join(OUT_DATA, 'meta.json'), JSON.stringify(meta));
-  const pages = await writePages(employers, carriers, meta);
+  const pages = await writePages(employers, carrierPageSet, meta);
 
   console.log(`\nDone in ${((Date.now() - t0) / 1000).toFixed(0)}s`);
   console.log(`  ${fmtInt(employers.size)} employers · ${fmtInt(attached)} contracts · ${fmtInt(carriers.length)} carriers`);
