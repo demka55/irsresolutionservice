@@ -68,6 +68,8 @@ const CARRIER_LIST = cap(parseInt(arg('carrier-list', '500'), 10));
 const CARRIER_PAGE_ROWS = cap(parseInt(arg('carrier-page-rows', '250'), 10));
 const DIRECTORY_ROWS = cap(parseInt(arg('directory-rows', '1000'), 10));
 const EMPLOYER_CARRIERS = cap(parseInt(arg('employer-carriers', '12'), 10));
+const SHARD_MAX = parseInt(arg('shard-max', '1200'), 10);       // employers per shard file
+const SHARD_MAX_DEPTH = parseInt(arg('shard-depth', '4'), 10);  // longest prefix key
 
 /** Display limits handed to the client through meta.json. */
 const UI = {
@@ -231,17 +233,20 @@ function parseWelfareCodes(raw) {
   return [...new Set(out)];
 }
 
-/** Word-prefix shard keys: every meaningful token's first two letters. */
-function shardKeys(name) {
-  const keys = new Set();
+/**
+ * Every meaningful word in an employer name, so the same employer is findable
+ * by any of its words. Shard keys are prefixes of these.
+ */
+function searchTokens(name) {
+  const out = new Set();
   const tokens = normKey(name).toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
   tokens.forEach((t, i) => {
     if (t.length < 2) return;
     if (i > 0 && STOP_TOKENS.has(t)) return;   // keep a leading "Health …"
-    keys.add(t.slice(0, 2));
+    out.add(t);
   });
-  if (!keys.size) keys.add('zz');
-  return [...keys];
+  if (!out.size) out.add('zz');
+  return [...out];
 }
 
 /* ----------------------------------------------------------------- download */
@@ -542,37 +547,89 @@ function employerPayload(e) {
   };
 }
 
+/**
+ * Adaptive shards.
+ *
+ * A flat two-letter split is fine at 5,000 employers and bad at 85,000: common
+ * prefixes like "co" or "me" would grow to several megabytes and a visitor
+ * would download all of it to run one search. So any shard that exceeds
+ * SHARD_MAX splits into deeper prefixes, recursively, up to four characters.
+ *
+ * The two-character file still exists as a "head": the largest employers for
+ * that prefix, so a two-letter query returns useful results immediately
+ * instead of nothing. Type a third letter and the client switches to the
+ * precise deeper shard. meta.shards tells the client which files exist.
+ */
 async function writeShards(employers) {
-  await fsp.rm(path.join(OUT_DATA, 'idx'), { recursive: true, force: true });
-  await fsp.mkdir(path.join(OUT_DATA, 'idx'), { recursive: true });
+  const dir = path.join(OUT_DATA, 'idx');
+  await fsp.rm(dir, { recursive: true, force: true });
+  await fsp.mkdir(dir, { recursive: true });
 
-  const shards = new Map();
+  // token -> entries, so we can regroup at any prefix depth.
+  const entries = [];
   for (const e of employers.values()) {
     const payload = employerPayload(e);
-    for (const k of shardKeys(e.name)) {
-      if (!shards.has(k)) shards.set(k, []);
-      shards.get(k).push(payload);
-    }
+    for (const t of searchTokens(e.name)) entries.push({ t, payload });
   }
 
+  const written = new Map();   // key -> [bytes, count, isHead]
   let bytes = 0;
-  const sizes = [];
-  for (const [k, list] of shards) {
-    list.sort((a, b) => b.p - a.p);
-    const json = JSON.stringify(list);
-    const file = path.join(OUT_DATA, 'idx', `${k}.json`);
-    await fsp.writeFile(file, json);
-    bytes += json.length;
-    sizes.push([k, json.length, list.length]);
-  }
 
-  sizes.sort((a, b) => b[1] - a[1]);
-  console.log(`\n  shards: ${shards.size} files, ${(bytes / 1e6).toFixed(1)} MB total`);
-  console.log('  largest shards:');
-  for (const [k, b, n] of sizes.slice(0, 6)) {
-    console.log(`    ${k}  ${(b / 1e6).toFixed(2)} MB  ${fmtInt(n)} employers`);
+  const write = async (key, list, isHead) => {
+    const seen = new Set();
+    const out = [];
+    for (const x of list) {
+      if (seen.has(x.payload.s)) continue;     // one entry per employer per file
+      seen.add(x.payload.s);
+      out.push(x.payload);
+    }
+    out.sort((a, b) => (b.p || 0) - (a.p || 0));
+    const json = JSON.stringify(out);
+    await fsp.writeFile(path.join(dir, `${key}.json`), json);
+    bytes += json.length;
+    written.set(key, [json.length, out.length, isHead]);
+  };
+
+  const split = async (prefix, list, depth) => {
+    if (list.length <= SHARD_MAX || depth >= SHARD_MAX_DEPTH) {
+      await write(prefix, list, false);
+      return;
+    }
+    // Too big: emit a head of the largest, then recurse on the next character.
+    const exact = list.filter((x) => x.t.length <= depth);
+    const deeper = list.filter((x) => x.t.length > depth);
+
+    const head = [...exact,
+      ...[...deeper].sort((a, b) => (b.payload.p || 0) - (a.payload.p || 0))
+        .slice(0, Math.max(0, SHARD_MAX - exact.length))];
+    await write(prefix, head, true);
+
+    const groups = new Map();
+    for (const x of deeper) {
+      const k = x.t.slice(0, depth + 1);
+      if (!groups.has(k)) groups.set(k, []);
+      groups.get(k).push(x);
+    }
+    for (const [k, g] of groups) await split(k, g, depth + 1);
+  };
+
+  const top = new Map();
+  for (const x of entries) {
+    const k = x.t.slice(0, 2);
+    if (!top.has(k)) top.set(k, []);
+    top.get(k).push(x);
   }
-  return { shardKeys: [...shards.keys()].sort(), bytes };
+  for (const [k, list] of top) await split(k, list, 2);
+
+  const sizes = [...written.entries()].sort((a, b) => b[1][0] - a[1][0]);
+  const heads = sizes.filter(([, v]) => v[2]).length;
+  console.log(`\n  shards: ${written.size} files, ${(bytes / 1e6).toFixed(1)} MB total` +
+    (heads ? ` (${heads} oversized prefixes split deeper)` : ''));
+  console.log('  largest shards (this is what one search downloads):');
+  for (const [k, [b, n, h]] of sizes.slice(0, 6)) {
+    console.log(`    ${k.padEnd(5)} ${(b / 1024).toFixed(0).padStart(5)} KB  ${fmtInt(n).padStart(6)} employers${h ? '  (head)' : ''}`);
+  }
+  return { shardKeys: [...written.keys()].sort(), bytes };
 }
 
 /**
@@ -1274,6 +1331,7 @@ async function main() {
     contracts: attached,
     employersWithCarrier: withCarrier,
     shards: keys,
+    shardMax: SHARD_MAX,
     base: BASE,
     prerendered: Math.min(PRERENDER, employers.size),
     ui: UI,

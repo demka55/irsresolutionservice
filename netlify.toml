@@ -1,12 +1,26 @@
 [build]
+  command = "node scripts/build-5500-index.mjs --year 2024 --site public --prerender 5000"
   publish = "public"
-  command = "echo 'No build step required'"
-  functions = "netlify/functions"
 
-[dev]
-  port = 8888
+[build.environment]
+  NODE_VERSION = "20"
+
+[functions]
+  directory = "netlify/functions"
 
 [[redirects]]
   from = "/seo"
   to = "/seo.html"
   status = 200
+
+# Search shards: refreshed monthly, safe to cache hard.
+[[headers]]
+  for = "/form-5500-benefits-lookup/data/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
+
+# Shared stylesheet for the generated pages.
+[[headers]]
+  for = "/form-5500-benefits-lookup/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
