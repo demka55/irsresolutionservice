@@ -5,7 +5,7 @@
 <script src="/attribution.js"></script><meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
 <title>Missed the Tax Deadline? Penalties and What to Do Now</title>
-<meta name="description" content="Missed the April 15 or Oct 15 tax deadline? A former IRS Tax Examiner explains the 5% monthly penalty, the $525 minimum and 7% interest.">
+<meta name="description" content="Missed the April 15 or Oct 15 tax deadline? A former IRS Tax Examiner explains the 5% monthly penalty, the $525 minimum, the Dec 14 60-day line, the Dec 26 e-file cutoff and 8% interest from Jan 1.">
 <link rel="canonical" href="https://irsresolutionservice.com/missed-tax-deadline">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -35,6 +35,7 @@ a.text-link{color:var(--gold-dim);font-weight:600;text-decoration:none}a.text-li
 .callout .label.gold{color:var(--gold-dim)}.callout .label.red{color:var(--red)}.callout .label.green{color:var(--green)}.callout .label.amber{color:var(--amber)}
 .callout p{font-size:15px;color:var(--ink-soft);margin:0;font-style:italic}
 .callout p.plain{font-style:normal}
+.callout p + p{margin-top:.6rem}
 .step-list{list-style:none;padding:0;counter-reset:s}
 .step-list li{counter-increment:s;display:flex;gap:.875rem;align-items:flex-start;margin-bottom:1.1rem}
 .step-list li::before{content:counter(s);background:var(--gold);color:#fff;min-width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;margin-top:3px;flex-shrink:0}
@@ -51,9 +52,9 @@ a.text-link{color:var(--gold-dim);font-weight:600;text-decoration:none}a.text-li
 .nav-links-bar span{color:var(--cream-dark);font-size:13px}
 .cta-box{background:var(--ink);color:#fff;border-radius:6px;padding:2.25rem 2rem;text-align:center;margin:2.5rem 0}
 .cta-box h2{font-family:var(--serif);font-size:1.7rem;font-weight:700;color:#fff;margin-bottom:.6rem}
-.cta-box p{color:rgba(255,255,255,.7);font-size:15px;margin-bottom:1.4rem}
+.cta-box p{color:rgba(245,240,232,.82);font-size:15px;margin-bottom:1.4rem}
 .cta-btn{display:inline-block;background:var(--gold);color:var(--ink);text-decoration:none;padding:13px 30px;border-radius:2px;font-weight:700;font-size:15px;letter-spacing:.04em}
-footer{background:var(--ink);color:rgba(255,255,255,.5);text-align:center;padding:2rem;font-size:13px}
+footer{background:var(--ink);color:rgba(245,240,232,.68);text-align:center;padding:2rem;font-size:13px}
 footer a{color:var(--gold);text-decoration:none}
 
 /* Data tables */
@@ -62,31 +63,33 @@ footer a{color:var(--gold);text-decoration:none}
 .data-table td{padding:.65rem .9rem;border-bottom:1px solid var(--cream-dark);color:var(--ink-soft);vertical-align:top}
 .data-table tr:last-child td{border-bottom:none}
 .data-table td:first-child{font-weight:600;color:var(--ink)}
+.data-table tr.hot td{background:var(--red-bg)}
 .table-scroll{overflow-x:auto}
 
 .emergency-hero{background:var(--ink);padding:120px 2rem 56px;border-bottom:3px solid var(--red)}
 .emergency-eyebrow{display:inline-block;background:var(--red);color:#fff;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:5px 14px;border-radius:2px;margin-bottom:1.25rem}
 .emergency-hero h1{font-family:var(--serif);font-size:clamp(2rem,5vw,3.2rem);font-weight:700;color:#fff;line-height:1.15;margin-bottom:1.25rem}
-.byline{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 1.5rem;font-size:14px;color:rgba(255,255,255,.6)}
+.byline{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0 0 1.5rem;font-size:14px;color:rgba(245,240,232,.8)}
 .byline a{color:var(--gold);font-weight:600;text-decoration:none}
-.answer-box{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-left:4px solid var(--red);border-radius:0 6px 6px 0;padding:1.1rem 1.4rem;margin-bottom:2rem}
-.answer-box p{color:rgba(255,255,255,.85);font-size:16px;margin:0 0 .6rem;line-height:1.65}
+.answer-box{background:rgba(245,240,232,.07);border:1px solid rgba(201,168,76,.22);border-left:4px solid var(--red);border-radius:0 6px 6px 0;padding:1.1rem 1.4rem;margin-bottom:2rem}
+.answer-box p{color:rgba(245,240,232,.93);font-size:16px;margin:0 0 .6rem;line-height:1.65}
 .answer-box p:last-child{margin-bottom:0}
 .answer-box strong{color:#fff}
-.situation-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1.5rem}
+.situation-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:.75rem;margin-top:1.5rem}
 .sit-card{border-radius:6px;padding:1.25rem}
 .sit-card.refund{background:rgba(26,92,42,.3);border:1px solid rgba(26,92,42,.4)}
 .sit-card.owe{background:rgba(192,57,43,.3);border:1px solid rgba(192,57,43,.4)}
 .sit-card.ext{background:rgba(146,80,10,.3);border:1px solid rgba(146,80,10,.45)}
+.sit-card.abroad{background:rgba(201,168,76,.22);border:1px solid rgba(201,168,76,.4)}
 .sit-card h3{font-family:var(--serif);font-size:1.2rem;font-weight:700;margin-bottom:.5rem}
-.sit-card.refund h3{color:#6ee7a7}.sit-card.owe h3{color:#fca5a5}.sit-card.ext h3{color:#fcd38d}
-.sit-card p{font-size:14px;color:rgba(255,255,255,.75);margin:0}
+.sit-card.refund h3{color:#6ee7a7}.sit-card.owe h3{color:#fca5a5}.sit-card.ext h3{color:#fcd38d}.sit-card.abroad h3{color:#e8c97a}
+.sit-card p{font-size:14px;color:rgba(245,240,232,.88);margin:0}
 .penalty-stack{margin:1.5rem 0}
 .penalty-row{display:flex;align-items:stretch;gap:0;margin-bottom:3px}
-.penalty-label{background:var(--ink);color:#d9cdb8;font-size:13px;font-weight:600;padding:.6rem 1rem;border:1px solid rgba(255,255,255,.1);border-right:none;border-radius:4px 0 0 4px;min-width:160px}
+.penalty-label{background:var(--ink);color:#e0d4bf;font-size:13px;font-weight:600;padding:.6rem 1rem;border:1px solid rgba(201,168,76,.2);border-right:none;border-radius:4px 0 0 4px;min-width:160px}
 .penalty-bar{background:var(--red);display:flex;align-items:center;padding:.6rem 1rem;font-size:13px;font-weight:700;color:#fff;border-radius:0 4px 4px 0;flex:1}
 .penalty-bar.pay{background:var(--amber)}
-.penalty-bar.int{background:#6b7280}
+.penalty-bar.int{background:#6b5f52}
 .penalty-total{margin-top:.75rem;text-align:right;font-size:15px;font-weight:700;color:var(--red)}
 .threshold-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.75rem;margin:1.25rem 0}
 .threshold-card{border-radius:6px;padding:1rem 1.1rem}
@@ -113,7 +116,7 @@ footer a{color:var(--gold);text-decoration:none}
 .dropdown a::after{display:none!important}
 .dropdown-services{min-width:260px}
 .dropdown-services .dropdown-col{padding:0 1.25rem;border-right:none}
-@media (max-width:900px){.dropdown{display:none!important}.nav-item > a::after{display:none}.situation-cards{grid-template-columns:1fr}}
+@media (max-width:900px){.dropdown{display:none!important}.nav-item > a::after{display:none}}
 @media (max-width:640px){.nav{gap:.875rem}.nav a:not(.nav-cta){display:none}.penalty-label{min-width:120px}}
 @media (max-width:560px){.threshold-grid{grid-template-columns:1fr}}
 
@@ -142,10 +145,10 @@ footer a{color:var(--gold);text-decoration:none}
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": "Missed the Tax Deadline (April 15 or October 15)? Penalties and What to Do Now",
-  "description": "Former IRS Tax Examiner Romeo Razi, CPA explains the failure-to-file and failure-to-pay penalties, the $525 minimum penalty after 60 days, current 7% IRS interest, the October 15 extension deadline, automatic penalty relief (AEP), and payment plan options.",
+  "description": "Former IRS Tax Examiner Romeo Razi, CPA explains the failure-to-file and failure-to-pay penalties, the $525 minimum penalty after 60 days, the December 14 60-day line for extended 2025 returns, the December 26 e-file shutdown, interest rising to 8% on January 1, 2027, automatic penalty relief (AEP), and payment plan options.",
   "url": "https://irsresolutionservice.com/missed-tax-deadline",
   "datePublished": "2026-07-14",
-  "dateModified": "2026-11-12",
+  "dateModified": "2026-12-10",
   "author": {
     "@type": "Person",
     "@id": "https://irsresolutionservice.com/#romeo-razi",
@@ -156,10 +159,10 @@ footer a{color:var(--gold);text-decoration:none}
   },
   "publisher": {"@id": "https://irsresolutionservice.com/#organization"},
   "mainEntityOfPage": {"@type": "WebPage", "@id": "https://irsresolutionservice.com/missed-tax-deadline"},
-  "about": ["Failure-to-file penalty", "Failure-to-pay penalty", "IRS interest", "Form 4868 extension", "IRS installment agreement", "Automatic Exemption from Penalty"]
+  "about": ["Failure-to-file penalty", "Failure-to-pay penalty", "IRS interest", "Form 4868 extension", "IRS installment agreement", "Automatic Exemption from Penalty", "IRS e-file shutdown", "Form 4852", "Timely mailing timely filing"]
 }
 </script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "If I missed the Oct. 15 extension, how much does filing this week save versus waiting until mid-December?", "acceptedAnswer": {"@type": "Answer", "text": "Example: a taxpayer with an extension who owes $5,000 and files Nov. 12 owes a failure-to-file penalty of about $225 (one month at 4.5%). Filing Dec. 15 or later triggers the $525 minimum late-filing penalty, and the cutoff to stay under the 60-day line is Dec. 14, 2026. The failure-to-pay penalty and 7% interest run either way. Romeo Razi, CPA, a former IRS Tax Examiner, says every month of delay is a 4.5% bill on the unpaid tax."}}, {"@type": "Question", "name": "What happens if I miss the tax deadline?", "acceptedAnswer": {"@type": "Answer", "text": "If you owe tax, the IRS charges a failure-to-file penalty of 5% of the unpaid tax per month (maximum 25%), a failure-to-pay penalty of 0.5% per month (maximum 25%), and interest at 7% per year compounded daily (rate for Q4 2026). When both penalties apply in the same month the combined charge is 5%. If you are owed a refund there is no penalty, but you must file within 3 years to claim it."}}, {"@type": "Question", "name": "I missed the October 15 extension deadline. What happens now?", "acceptedAnswer": {"@type": "Answer", "text": "The extension only protected you from the failure-to-file penalty through October 15, 2026. Starting October 16, the 5%-per-month failure-to-file penalty applies to any unpaid tax. If the return is filed more than 60 days late (after December 14, 2026 for extended 2025 returns), a minimum penalty of the lesser of $525 or 100% of the unpaid tax applies. The failure-to-pay penalty and interest have been running since April 15, 2026."}}, {"@type": "Question", "name": "What is the penalty for filing taxes late if I don't owe anything?", "acceptedAnswer": {"@type": "Answer", "text": "There is no failure-to-file or failure-to-pay penalty if you owe no tax, because both are calculated on unpaid tax. The only risk is losing your refund: you generally must file within 3 years of the original due date to claim it. For 2023 returns, that window closes April 15, 2027."}}, {"@type": "Question", "name": "I filed an extension. Does that protect me from penalties?", "acceptedAnswer": {"@type": "Answer", "text": "A valid extension (Form 4868) protects you from the failure-to-file penalty until October 15. It does not extend the time to pay. If you owed tax, the failure-to-pay penalty and interest have run since April 15 on whatever you did not pay by then."}}, {"@type": "Question", "name": "Can I just pay without filing?", "acceptedAnswer": {"@type": "Answer", "text": "Paying reduces what penalties and interest are calculated on, but only filing stops the failure-to-file penalty, which is ten times larger per month than the failure-to-pay penalty. File first, then pay what you can and set up a payment plan for the rest."}}, {"@type": "Question", "name": "Will the IRS waive my late filing penalty?", "acceptedAnswer": {"@type": "Answer", "text": "Possibly. Starting with 2025 tax-year returns, the IRS is phasing in Automatic Exemption from Penalty (AEP), which waives failure-to-file and failure-to-pay penalties automatically for taxpayers with a clean three-year compliance history, replacing First Time Abate. During the transition you may still receive a penalty notice and can request First Time Abate. If you don't qualify, you can request reasonable-cause relief."}}, {"@type": "Question", "name": "What if I make a mistake on a rushed return?", "acceptedAnswer": {"@type": "Answer", "text": "File an amended return (Form 1040-X) to correct it. Filing an imperfect return now and amending later is usually the right strategy, because the original filing is what stops the failure-to-file penalty."}}, {"@type": "Question", "name": "What is the estimated tax underpayment penalty?", "acceptedAnswer": {"@type": "Answer", "text": "It is a separate charge for not paying enough tax during the year through withholding or quarterly estimated payments, calculated on Form 2210 at the IRS underpayment interest rate (7% in Q4 2026). You generally avoid it if you paid at least 90% of this year's tax or 100% of last year's tax (110% if your prior-year AGI was over $150,000)."}}, {"@type": "Question", "name": "Can I lose my passport for missing the tax deadline?", "acceptedAnswer": {"@type": "Answer", "text": "Only in serious cases. The IRS can certify seriously delinquent tax debt to the State Department when total assessed tax, penalties and interest exceed $66,000 (2026 threshold) and a lien has been filed or a levy issued. A payment plan in good standing prevents certification."}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "I missed the Oct. 15 extension deadline. What does filing today cost versus filing next week?", "acceptedAnswer": {"@type": "Answer", "text": "Example: a taxpayer with an extension who owes $5,000 and files any day from Dec. 10 through Dec. 14, 2026 owes a failure-to-file penalty of about $450 (two months at 4.5%). Filing Dec. 15 triggers the $525 minimum late-filing penalty because the return is then more than 60 days late. Filing Dec. 16 or later moves into a third penalty month, $675. The failure-to-pay penalty and interest run either way. Romeo Razi, CPA, a former IRS Tax Examiner, says the filing penalty is ten times the payment penalty, so file before you can pay."}}, {"@type": "Question", "name": "What happens if I miss the tax deadline?", "acceptedAnswer": {"@type": "Answer", "text": "If you owe tax, the IRS charges a failure-to-file penalty of 5% of the unpaid tax per month (maximum 25%), a failure-to-pay penalty of 0.5% per month (maximum 25%), and interest at 7% per year compounded daily (rate for Q4 2026, rising to 8% on Jan. 1, 2027). When both penalties apply in the same month the combined charge is 5%. If you are owed a refund there is no penalty, but you must file within 3 years to claim it."}}, {"@type": "Question", "name": "I missed the October 15 extension deadline. What happens now?", "acceptedAnswer": {"@type": "Answer", "text": "The extension only protected you from the failure-to-file penalty through October 15, 2026. Starting October 16, the 5%-per-month failure-to-file penalty applies to any unpaid tax. If the return is filed more than 60 days late (after December 14, 2026 for extended 2025 returns), the penalty cannot be less than the lesser of $525 or 100% of the unpaid tax. The failure-to-pay penalty and interest have been running since April 15, 2026."}}, {"@type": "Question", "name": "Can I still e-file a late 2025 return?", "acceptedAnswer": {"@type": "Answer", "text": "Only until 11:59 a.m. Eastern on Saturday, December 26, 2026. That is when the IRS shuts down its Modernized e-File system for the annual changeover, and individual returns cannot be e-filed again until the system reopens in late January 2027. After December 26 a late return has to go in on paper. The shutdown does not pause penalties or interest, and under the timely-mailing rule a late-filed paper return is treated as filed on its postmark date, so certified mail is worth the few dollars."}}, {"@type": "Question", "name": "Is the minimum late-filing penalty $525 or $535?", "acceptedAnswer": {"@type": "Answer", "text": "It depends on which year the return was due. The minimum is indexed for inflation under IRC 6651(j). It is $525 for returns required to be filed in 2026, which covers 2025 returns including those extended to October 15, 2026. It rises to $535 for returns required to be filed in 2027, which covers 2026 returns due April 15, 2027, and to $555 for returns required to be filed in 2028. The minimum is a floor, not a flat fee: the penalty is the larger of the monthly calculation and the lesser of that dollar figure or 100% of the unpaid tax."}}, {"@type": "Question", "name": "What is the penalty for filing taxes late if I don't owe anything?", "acceptedAnswer": {"@type": "Answer", "text": "There is no failure-to-file or failure-to-pay penalty if you owe no tax, because both are calculated on unpaid tax. The only risk is losing your refund: you generally must file within 3 years of the original due date to claim it. For 2023 returns, that window closes April 15, 2027."}}, {"@type": "Question", "name": "I filed an extension. Does that protect me from penalties?", "acceptedAnswer": {"@type": "Answer", "text": "A valid extension (Form 4868) protects you from the failure-to-file penalty until October 15. It does not extend the time to pay. If you owed tax, the failure-to-pay penalty and interest have run since April 15 on whatever you did not pay by then."}}, {"@type": "Question", "name": "I live abroad. Was October 15 really my deadline?", "acceptedAnswer": {"@type": "Answer", "text": "Maybe not. Taxpayers who are out of the country get an automatic two-month extension to June 15, can reach October 15 with Form 4868, and may request a further discretionary two-month extension to December 15 by writing to the IRS by the extended due date, as described in Publication 54. If the IRS granted that request, your 2025 return is not late until December 16, 2026, and the 60-day minimum-penalty line falls in mid-February 2027 instead of December 14. The extra time is time to file, not time to pay: interest and the failure-to-pay penalty still run from April 15."}}, {"@type": "Question", "name": "Can I just pay without filing?", "acceptedAnswer": {"@type": "Answer", "text": "Paying reduces what penalties and interest are calculated on, but only filing stops the failure-to-file penalty, which is ten times larger per month than the failure-to-pay penalty. File first, then pay what you can and set up a payment plan for the rest."}}, {"@type": "Question", "name": "What if I don't have my W-2s and 1099s?", "acceptedAnswer": {"@type": "Answer", "text": "You do not need the paper forms to file. Your IRS Individual Online Account carries a wage and income transcript listing every W-2, 1099 and other information return filed under your Social Security number, going back nine years, and it is free. If a W-2 or 1099-R is genuinely unavailable, Form 4852 lets you substitute figures from pay stubs, with an explanation of the efforts you made to get the real form. Note that wage and income transcripts do not show state withholding, so you may still need the actual W-2 for a state return."}}, {"@type": "Question", "name": "Will the IRS waive my late filing penalty?", "acceptedAnswer": {"@type": "Answer", "text": "Possibly. Starting with 2025 tax-year returns, the IRS is phasing in Automatic Exemption from Penalty (AEP), which waives failure-to-file, failure-to-pay and failure-to-deposit penalties automatically for taxpayers with a clean three-year compliance history, replacing First Time Abate. The relief is not assessed at all rather than assessed and removed, and the IRS sends a letter confirming it. During the transition you may still receive a penalty notice for a 2025 return and can request First Time Abate. If you don't qualify, you can request reasonable-cause relief."}}, {"@type": "Question", "name": "What notices will the IRS send, and when?", "acceptedAnswer": {"@type": "Answer", "text": "If the IRS has no return from you, the non-filer letters come first: CP59, then CP516 or CP518, and eventually CP2566, in which the IRS proposes the tax itself using a substitute for return. Once a balance is assessed, the collection stream runs CP14 (the first bill, generally 21 days to pay), then CP501 and CP503 reminders, then CP504 (intent to levy a state refund), then LT11 or Letter 1058, the final notice that starts a 30-day clock before the IRS can levy wages or bank accounts. Reminders typically arrive several weeks apart, so the sequence can run its course in well under a year."}}, {"@type": "Question", "name": "What if I make a mistake on a rushed return?", "acceptedAnswer": {"@type": "Answer", "text": "File an amended return (Form 1040-X) to correct it. Filing an imperfect return now and amending later is usually the right strategy, because the original filing is what stops the failure-to-file penalty. Amending can also cut the balance the penalties are computed on if the rushed numbers overstated your income."}}, {"@type": "Question", "name": "Should I run my late return through ChatGPT or Claude to check it?", "acceptedAnswer": {"@type": "Answer", "text": "With care. Romeo Razi, CPA, a former IRS Tax Examiner, had a client paste a completed personal return into ChatGPT: it returned 18 points, of which 17 were hallucinations, including a claim that the CPA had failed to deduct rental insurance that was deducted on the face of the return. Razi's guidance is to decide first how comfortable you are giving an AI provider your Social Security number and full financial picture, and then, if you proceed, to give the model your complete situation and goals rather than a bare return so it has the context to check against. He is more positive about using AI against bookkeeping records, where he has seen it uncover both embezzlement and a $300,000 overstatement of income."}}, {"@type": "Question", "name": "Can I go to jail for filing late?", "acceptedAnswer": {"@type": "Answer", "text": "Almost certainly not for an ordinary late return. Willful failure to file is a misdemeanor under IRC 7203, carrying up to one year and a fine for each year not filed, but it requires proof that you knew you had to file and deliberately did not. Negligence, disorganization and inability to pay are not willfulness, and very few failure-to-file cases are prosecuted. Filing voluntarily before the IRS contacts you is the strongest step you can take."}}, {"@type": "Question", "name": "What is the estimated tax underpayment penalty?", "acceptedAnswer": {"@type": "Answer", "text": "It is a separate charge for not paying enough tax during the year through withholding or quarterly estimated payments, calculated on Form 2210 at the IRS underpayment interest rate (7% in Q4 2026, 8% from Jan. 1, 2027). You generally avoid it if you paid at least 90% of this year's tax or 100% of last year's tax (110% if your prior-year AGI was over $150,000)."}}, {"@type": "Question", "name": "Can I lose my passport for missing the tax deadline?", "acceptedAnswer": {"@type": "Answer", "text": "Only in serious cases. The IRS can certify seriously delinquent tax debt to the State Department when total assessed tax, penalties and interest exceed $66,000 (2026 threshold) and a lien has been filed or a levy issued. A payment plan in good standing prevents certification."}}]}</script>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -276,18 +279,19 @@ footer a{color:var(--gold);text-decoration:none}
 
 <div class="emergency-hero">
   <div class="wrap">
-    <div class="emergency-eyebrow">&#9888; Missed Tax Deadline — Act Now</div>
+    <div class="emergency-eyebrow">&#9888; 4 days to the Dec. 14 line — Act Now</div>
     <div class="byline">
       <img src="/romeo-razi.png" alt="Romeo Razi, CPA — Former IRS Tax Examiner" style="width:36px;height:36px;border-radius:50%;object-fit:cover;object-position:center top;border:1.5px solid #c9a84c">
       <span>By <a href="/#founders">Romeo Razi, CPA</a> &mdash; Former IRS Tax Examiner</span>
-      <span>&middot;</span><span>Updated November 12, 2026</span>
+      <span>&middot;</span><span>Updated December 10, 2026</span>
       <span>&middot;</span><span>Fact-checked against IRS primary sources</span>
       <span>&middot;</span><a class="gr-badge" href="https://share.google/u6YprVfCwuo0XRleg" target="_blank" rel="noopener" style="color:#e8c97a"><span class="gr-stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> 5.0 on Google (8 client reviews)</a>
     </div>
     <h1>Missed the tax deadline?<br>Here's exactly what happens next.</h1>
-<a class="raw-chip" href="#raw-example"><span>Romeo&rsquo;s take</span> Raw example: filing today vs. filing after Dec. 14 &darr;</a>
+<a class="raw-chip" href="#raw-example"><span>Romeo&rsquo;s take</span> Raw example: the three-day penalty cliff on Dec. 14, 15 and 16 &darr;</a>
     <div class="answer-box">
-      <p><strong>Short answer:</strong> If you owe tax and missed the deadline, file your return as soon as possible. The IRS charges a <strong>failure-to-file penalty of 5% of the unpaid tax per month</strong> (max 25%), a <strong>failure-to-pay penalty of 0.5% per month</strong>, and <strong>interest at 7% a year, compounded daily</strong> (Q4 2026 rate). File more than 60 days late and a <strong>minimum penalty of $525</strong> (or 100% of the tax, if less) kicks in.</p>
+      <p><strong>Short answer:</strong> If you owe tax and missed the deadline, file your return as soon as possible. The IRS charges a <strong>failure-to-file penalty of 5% of the unpaid tax per month</strong> (max 25%), a <strong>failure-to-pay penalty of 0.5% per month</strong>, and <strong>interest at 7% a year, compounded daily</strong>. File more than 60 days late and the penalty can't be less than <strong>$525</strong> (or 100% of the tax, if less).</p>
+      <p><strong>Three dates that matter right now:</strong> <strong>Dec. 14</strong> is the last day to file an extended 2025 return without crossing the 60-day line. <strong>Dec. 26, 11:59 a.m. ET</strong> is when IRS e-file closes until late January &mdash; after that, paper only. <strong>Jan. 1</strong> is when IRS interest rises from 7% to <strong>8%</strong>.</p>
       <p>If the IRS owes <em>you</em> a refund, there's no penalty &mdash; but you have 3 years to file or the refund is gone.</p>
     </div>
     <div class="situation-cards">
@@ -297,41 +301,60 @@ footer a{color:var(--gold);text-decoration:none}
       </div>
       <div class="sit-card owe">
         <h3>&#9888; B: You owe, no extension</h3>
-        <p>Penalties have run since April 16, 2026. The 5%/month failure-to-file penalty already hit its 22.5% cap (five months at 4.5%) in September. File now; interest and the payment penalty keep running.</p>
+        <p>Penalties have run since April 16, 2026. The failure-to-file penalty already hit its 22.5% cap (five months at 4.5%) in September. File now; interest and the payment penalty keep running.</p>
       </div>
       <div class="sit-card ext">
         <h3>&#9888; C: Extension, missed Oct 15</h3>
-        <p>Your filing protection ended October 15. File by <strong>December 14, 2026</strong> to stay under the 60-day line and avoid the $525 minimum penalty.</p>
+        <p>Your filing protection ended October 15. File by <strong>December 14, 2026</strong> to stay inside the 60-day line. Day 61 is December 15.</p>
+      </div>
+      <div class="sit-card abroad">
+        <h3>&#9992; D: You live abroad</h3>
+        <p>If the IRS granted you the discretionary two-month extension, your deadline was <strong>December 15</strong>, not October 15 &mdash; and your 60-day line is in mid-February.</p>
       </div>
     </div>
   </div>
 </div>
 <div class="wrap" style="padding-top:2rem"><div class="raw" id="raw-example">
-<div class="raw-k">RAW EXAMPLE &middot; UPDATED NOV. 12, 2026</div>
-<h2 class="raw-h">What filing this week saves, in real numbers</h2>
-<p class="raw-ex"><b>Meet Alex</b>, a consultant who filed an extension, owes <b>$5,000</b> and missed the <b>Oct. 15</b> deadline. Today is Nov. 12. Compare his two choices:</p>
-<ol class="raw-steps"><li><b>Option A, file today (Nov. 12):</b> the return is one month late (Oct. 16 to Nov. 15). Late-filing penalty: 4.5% x $5,000 = <b>$225</b>.</li><li><b>Option B, file Dec. 14:</b> two months late. Late-filing penalty: 2 x 4.5% x $5,000 = <b>$450</b>.</li><li><b>Option C, file Dec. 15 or later:</b> more than 60 days late, so the <b>$525 minimum</b> applies (the lesser of $525 or 100% of the tax).</li><li><b>What runs no matter what:</b> the late-payment penalty (0.5% a month, about $25 a month on $5,000) and interest at 7%, about $29 a month.</li><li><b>Days left to stay under the 60-day line:</b> <b>32</b>, counting from today to Dec. 14.</li><li><b>If he can't pay it all:</b> file anyway, pay what he can, and set up a payment plan. Filing is what stops the bigger penalty.</li></ol>
+<div class="raw-k">RAW EXAMPLE &middot; UPDATED DEC. 10, 2026</div>
+<h2 class="raw-h">The three-day penalty cliff, in real numbers</h2>
+<p class="raw-ex"><b>Meet Alex</b>, a consultant who filed an extension, owes <b>$5,000</b> and missed the <b>Oct. 15</b> deadline. Today is Dec. 10. His failure-to-file penalty depends on which day the return goes in &mdash; and it changes twice in three days:</p>
+<div class="raw-tw">
+<table class="raw-t">
+  <thead><tr><th>Files on</th><th>Why</th><th>Late-filing penalty</th></tr></thead>
+  <tbody>
+    <tr><td><b>Dec. 10&ndash;14</b></td><td>2 penalty months, still within 60 days</td><td>2 &times; 4.5% &times; $5,000 = <b>$450</b></td></tr>
+    <tr><td><b>Dec. 15</b></td><td>Day 61 &mdash; the $525 floor kicks in</td><td><b>$525</b></td></tr>
+    <tr><td><b>Dec. 16 or later</b></td><td>3rd penalty month starts</td><td>3 &times; 4.5% &times; $5,000 = <b>$675</b></td></tr>
+  </tbody>
+</table>
+</div>
+<ol class="raw-steps"><li><b>Days left to stay under the 60-day line:</b> <b>4</b>, counting from today to Dec. 14.</li><li><b>Days left to e-file at all:</b> <b>16</b>. IRS e-file closes Dec. 26 at 11:59 a.m. ET and doesn't reopen until late January. After that it's paper, and a late paper return counts as filed on its <b>postmark date</b> &mdash; so send it certified.</li><li><b>What runs no matter what:</b> the late-payment penalty (0.5% a month, about $25 a month on $5,000) and interest, about $29 a month at 7%. Interest to date on the unpaid $5,000 since April 15 is roughly <b>$227</b>.</li><li><b>Why January is worse:</b> interest goes to <b>8%</b> on Jan. 1. On $5,000 that's about $33 a month instead of $29; on a $25,000 balance it's about $167 a month instead of $146.</li><li><b>If he can't pay it all:</b> file anyway, pay what he can, and set up a payment plan. Filing is what stops the bigger penalty.</li></ol>
 <div class="raw-take"><img src="/romeo-razi.png" alt="Romeo Razi, CPA, former IRS Tax Examiner"><div><b class="tk-h">Romeo's take</b><p>The mistake here is waiting until you can pay. The filing penalty is ten times the payment penalty, so every week you sit on an unfiled return costs more than every week you sit on an unpaid balance.</p><p>File now, even if the numbers are rough. You can amend later. Then call about a plan and ask whether you qualify for penalty relief.</p></div></div>
-<div class="raw-new"><b class="t">New in the last week</b><ul><li><b>Interest is 7%</b> through Dec. 31, unchanged from last quarter (<a href="https://www.irs.gov/newsroom/interest-rates-remain-the-same-for-the-fourth-quarter-of-2026" target="_blank" rel="noopener">IRS, Aug. 21</a>). No 2027 first-quarter rate was on the IRS news list as of Nov. 10.</li><li><b>Nothing new this week on missed-deadline penalties.</b> The AEP transition rules described below are unchanged, and the Dec. 14 line is simple arithmetic: Oct. 15 plus 60 days.</li><li><b>Nov. 10:</b> the IRS reminded taxpayers about the permanent non-itemizer charitable deduction, starting with 2026 gifts (<a href="https://www.irs.gov/newsroom/irs-reminder-permanent-charitable-contribution-deduction-begins-for-returns-filed-next-year-for-taxpayers-who-do-not-itemize" target="_blank" rel="noopener">IR-2026-135</a>).</li></ul></div>
-<p class="raw-fine">Illustrative example: the people and dollar amounts are made up so the math is easy to follow, and the rules are real. Not tax advice. Interest is approximate. Not tax advice.</p>
+<div class="raw-new"><b class="t">New in the last three weeks</b><ul><li><b>Nov. 24: interest is going up to 8% on Jan. 1.</b> The IRS announced in IR-2026-144 and Revenue Ruling 2026-25 that the individual underpayment and overpayment rate rises from 7% to <b>8%</b> for the quarter beginning Jan. 1, 2027 (10% for large corporate underpayments). A balance you carry into January costs more to carry.</li><li><b>Dec. 26: the e-file window closes.</b> The IRS shuts down Modernized e-File at 11:59 a.m. ET on Saturday, Dec. 26 and reopens for individual returns in late January 2027. IRS Free File has been closed since mid-November.</li><li><b>Dec. 2 and Dec. 7: more disaster postponements.</b> A combined 40 Florida counties now have deadlines pushed to <b>May 3, 2027</b> across three rounds of relief, and on Dec. 4 the IRS added ten more Ohio counties to the Feb. 1, 2027 postponement, bringing Ohio to 17. Check the county list before you assume you're late.</li><li><b>Dec. 7: the IRS's second "Get Ready" notice (IR-2026-149).</b> It covers next season, not this one &mdash; the agency still has not announced when it will start accepting 2026 returns.</li><li><b>The $525 floor becomes $535 next year.</b> Revenue Procedure 2025-32 sets the minimum late-filing penalty at $535 for returns required to be filed in 2027. For the extended 2025 returns this page is about, it's still $525.</li></ul></div>
+<p class="raw-fine">Illustrative example: the person and dollar amounts are made up so the math is easy to follow, and the rules are real. Not tax advice. Interest figures are approximate and compounded daily at the published quarterly rates.</p>
 </div>
 </div>
 <div class="nav-links-bar"><a href="/cp2000">CP2000</a><span>·</span><a href="/cp14">CP14</a><span>·</span><a href="/cp504">CP504</a><span>·</span><a href="/lt11">LT11</a><span>·</span><a href="/cp59">CP59</a><span>·</span><a href="/havent-filed-taxes">Haven't Filed in Years</a><span>·</span><a href="/irs-installment-agreement">Payment Plans</a><span>·</span><a href="/irs-automatic-penalty-relief">Automatic Penalty Relief</a><span>·</span><a href="/irs-penalty-abatement">Penalty Abatement</a><span>·</span><a href="/irs-collection-statute">10-Year Statute</a></div>
 <div class="body-wrap">
 
-  <h2 class="section-head">Missed-deadline penalties at a glance (2026)</h2>
-  <p>These are the numbers that apply to 2025 tax returns that were due in 2026.</p>
+  <h2 class="section-head">Missed-deadline penalties at a glance</h2>
+  <p>These are the numbers that apply to 2025 tax returns that were due in 2026, including those extended to October 15, 2026.</p>
   <div class="table-scroll">
   <table class="data-table">
     <thead><tr><th>Charge</th><th>Rate</th><th>Maximum</th><th>How to stop it</th></tr></thead>
     <tbody>
       <tr><td>Failure-to-file penalty</td><td>5% of unpaid tax per month or part of a month (4.5% in months when the failure-to-pay penalty also applies)</td><td>25% of unpaid tax</td><td>File the return</td></tr>
-      <tr><td>Minimum late-filing penalty</td><td>Lesser of $525 or 100% of the unpaid tax</td><td>Applies only if filed more than 60 days late</td><td>File within 60 days of the due date (or extended due date)</td></tr>
+      <tr><td>Minimum late-filing penalty</td><td>Lesser of $525 or 100% of the unpaid tax &mdash; a floor on the calculation above, not a replacement for it</td><td>Applies only if filed more than 60 days late</td><td>File within 60 days of the due date (or extended due date)</td></tr>
       <tr><td>Failure-to-pay penalty</td><td>0.5% of unpaid tax per month; drops to 0.25% while you're on a payment plan (if you filed on time); rises to 1% after a final notice of intent to levy</td><td>25% of unpaid tax</td><td>Pay the balance in full</td></tr>
-      <tr><td>Interest</td><td>7% per year, compounded daily (Oct 1 &ndash; Dec 31, 2026); reset quarterly</td><td>No cap</td><td>Pay the balance in full &mdash; interest also accrues on penalties</td></tr>
+      <tr class="hot"><td>Interest</td><td>7% per year, compounded daily (Oct 1 &ndash; Dec 31, 2026). <strong>Rises to 8% on Jan. 1, 2027.</strong> Reset quarterly</td><td>No cap</td><td>Pay the balance in full &mdash; interest also accrues on penalties</td></tr>
       <tr><td>Combined penalty ceiling</td><td colspan="3">47.5% of the tax (22.5% late filing + 25% late payment), before interest</td></tr>
     </tbody>
   </table>
+  </div>
+  <p>The $525 figure is indexed for inflation under IRC 6651(j) and tracks the year the return was <em>due</em>, not the year you get around to filing it. It is <strong>$525</strong> for returns required to be filed in 2026, <strong>$535</strong> for returns required to be filed in 2027, and <strong>$555</strong> for 2028. So the 2025 return you're filing late this month carries the $525 floor even if it goes in next spring.</p>
+  <div class="callout callout-amber">
+    <div class="label amber">The detail that trips people up</div>
+    <p class="plain">The minimum is a <strong>floor, not a flat fee</strong>. The IRS runs the normal month-by-month calculation and then checks it against the lesser of $525 or 100% of your unpaid tax, and you pay whichever is higher. On a $5,000 balance the floor only bites for one month. On a <strong>$1,200</strong> balance it's brutal: two months of 4.5% is $108, but the floor makes it $525 &mdash; nearly half the tax. Small balances have the most to lose from crossing the 60-day line.</p>
   </div>
 
   <h2 class="section-head">The three charges running right now if you owe</h2>
@@ -347,7 +370,7 @@ footer a{color:var(--gold);text-decoration:none}
     </div>
     <div class="penalty-row">
       <div class="penalty-label">Interest</div>
-      <div class="penalty-bar int">7% a year, compounded daily (Q4 2026)</div>
+      <div class="penalty-bar int">7% a year compounded daily &rarr; 8% from Jan. 1, 2027</div>
     </div>
     <div class="penalty-total">All three apply at the same time on your unpaid balance.</div>
   </div>
@@ -362,25 +385,90 @@ footer a{color:var(--gold);text-decoration:none}
   </div>
 
   <h2 class="section-head">What it actually costs: two worked examples</h2>
-  <h3 class="sub">Example 1 &mdash; No extension, owe $5,000, file October 30, 2026</h3>
+  <h3 class="sub">Example 1 &mdash; No extension, owe $5,000, file December 14, 2026</h3>
   <ul>
-    <li><strong>Failure-to-file:</strong> capped at 22.5% (five months at 4.5%) = <strong>$1,125</strong></li>
-    <li><strong>Failure-to-pay:</strong> 7 months &times; 0.5% = <strong>$175</strong>, and still growing until paid</li>
-    <li><strong>Interest:</strong> roughly <strong>$180</strong> (6% for April&ndash;June, 7% since July)</li>
-    <li><strong>Total added to the $5,000:</strong> about <strong>$1,480</strong> &mdash; nearly 30% of the original tax in six and a half months</li>
+    <li><strong>Failure-to-file:</strong> capped at 22.5% (five months at 4.5%) = <strong>$1,125</strong>. This maxed out back in September; waiting longer no longer increases it.</li>
+    <li><strong>Failure-to-pay:</strong> 8 months &times; 0.5% = <strong>$200</strong>, and still growing until paid (cap 25%)</li>
+    <li><strong>Interest:</strong> roughly <strong>$227</strong> (7% in Q1, 6% April&ndash;June, 7% since July)</li>
+    <li><strong>Total added to the $5,000:</strong> about <strong>$1,552</strong> &mdash; roughly 31% of the original tax in eight months</li>
   </ul>
   <h3 class="sub">Example 2 &mdash; Filed an extension, owe $5,000, missed October 15</h3>
-  <p>Here the 60-day line matters. Filing in mid-December produces two different penalties a day apart:</p>
+  <p>Here the 60-day line matters, and the cost changes twice inside three days:</p>
   <div class="table-scroll">
   <table class="data-table">
-    <thead><tr><th>Filed on</th><th>Months late</th><th>Failure-to-file penalty</th></tr></thead>
+    <thead><tr><th>Filed on</th><th>Days late</th><th>Failure-to-file penalty</th></tr></thead>
     <tbody>
-      <tr><td>December 14, 2026</td><td>2 (within 60 days)</td><td>2 &times; 4.5% &times; $5,000 = <strong>$450</strong></td></tr>
-      <tr><td>December 15, 2026</td><td>2 (over 60 days)</td><td>Minimum penalty applies = <strong>$525</strong></td></tr>
+      <tr><td>December 14, 2026</td><td>60 (within the line)</td><td>2 &times; 4.5% &times; $5,000 = <strong>$450</strong></td></tr>
+      <tr class="hot"><td>December 15, 2026</td><td>61 (over the line)</td><td>Minimum penalty floor applies = <strong>$525</strong></td></tr>
+      <tr><td>December 16, 2026</td><td>62 (third penalty month)</td><td>3 &times; 4.5% &times; $5,000 = <strong>$675</strong></td></tr>
     </tbody>
   </table>
   </div>
-  <p>On top of either figure, the failure-to-pay penalty and interest have been running on the unpaid $5,000 since April 15. If you'd paid most of your tax with the extension, the penalties shrink accordingly &mdash; they're calculated only on what remained unpaid.</p>
+  <p>On top of any of those figures, the failure-to-pay penalty and interest have been running on the unpaid $5,000 since April 15. If you'd paid most of your tax with the extension, the penalties shrink accordingly &mdash; they're calculated only on what remained unpaid.</p>
+
+  <h2 class="section-head">How to actually get a late return filed this month</h2>
+  <p>This is the part most late-filing guides leave out, and in December it's the part that decides what your options are.</p>
+  <div class="table-scroll">
+  <table class="data-table">
+    <thead><tr><th>Route</th><th>Available</th><th>What to know</th></tr></thead>
+    <tbody>
+      <tr><td>E-file (2025, 2024 or 2023 return)</td><td>Through Dec. 26, 2026, 11:59 a.m. ET</td><td>Fastest, and you get an acknowledgement with a date stamp. The IRS accepts e-filed individual returns only for the current year and the two years before it.</td></tr>
+      <tr><td>E-file after the shutdown</td><td>Late January 2027</td><td>Modernized e-File goes down for the annual changeover. Nothing can be transmitted in between. The last two seasons opened Jan. 27 and Jan. 26; the 2027 date hasn't been announced.</td></tr>
+      <tr><td>Paper return</td><td>Any time</td><td>The only route between Dec. 26 and the reopening. Processing is slow, but the <em>filing date</em> is what matters for penalties.</td></tr>
+      <tr><td>IRS Free File</td><td>Closed until January 2027</td><td>Shut down in mid-November. Free File Fillable Forms also can't prepare an amended return.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <h3 class="sub">If you mail it, the postmark is your filing date</h3>
+  <p>Under the timely-mailing-is-timely-filing rule in IRC 7502 and the regulations under it, a <strong>late-filed original return is deemed filed on its postmark date</strong>, not the date the IRS opens the envelope. That is exactly the rule that decides whether a return lands on the right side of the 60-day line. Two practical consequences:</p>
+  <ul>
+    <li><strong>Use certified or registered mail.</strong> With certified mail, the date on the receipt stamped by the postal clerk is treated as the postmark date, which removes the risk that your envelope gets postmarked a day or two after you drop it in a box.</li>
+    <li><strong>Keep the receipt.</strong> It is the only proof you will have that the return went in on the day you say it did, and the IRS's computers will initially score the return by its processing date.</li>
+  </ul>
+
+  <h2 class="section-head">Filing when you don't have your W-2s and 1099s</h2>
+  <p>"I'm missing documents" is the single most common reason a return sits unfiled while a 5%-a-month penalty runs. You almost never need the paper forms.</p>
+  <ol class="step-list">
+    <li><span><strong>Pull a wage and income transcript.</strong> Your IRS Individual Online Account carries a free record of every W-2, 1099, 1098 and other information return filed under your Social Security number, for the current year and nine prior years. For most people that <em>is</em> the return.</span></li>
+    <li><span><strong>Use Form 4852 if a W-2 or 1099-R genuinely can't be obtained.</strong> It's a substitute statement: you estimate wages and withholding from pay stubs and explain in box 10 what you did to try to get the real form. Don't build it from a stub that only shows take-home pay.</span></li>
+    <li><span><strong>Watch the state gap.</strong> Wage and income transcripts don't carry state or local withholding, so you may still need the actual W-2 to finish a state return.</span></li>
+    <li><span><strong>Amend later if the numbers move.</strong> If your Form 4852 estimates turn out to be off, Form 1040-X fixes it. The original filing is what stopped the penalty.</span></li>
+  </ol>
+
+  <h2 class="section-head">If you live abroad, October 15 may not have been your deadline</h2>
+  <p>Taxpayers who are out of the country run on a different calendar, and a lot of people who think they're two months late aren't late at all:</p>
+  <div class="table-scroll">
+  <table class="data-table">
+    <thead><tr><th>Stage</th><th>Date (2025 returns)</th><th>How you get it</th></tr></thead>
+    <tbody>
+      <tr><td>Automatic extension for taxpayers abroad</td><td>June 15, 2026</td><td>Automatic, no form; attach a statement to the return explaining that you qualify</td></tr>
+      <tr><td>Standard six-month extension</td><td>October 15, 2026</td><td>Form 4868, filed by June 15, with the box on line 8 checked</td></tr>
+      <tr><td>Discretionary additional two months</td><td>December 15, 2026</td><td>A letter to the IRS explaining why you need the time, sent by the extended due date. Described in Publication 54. The IRS decides &mdash; it isn't automatic</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>If the IRS granted that December 15 request, your 2025 return isn't late until December 16, and the 60-day minimum-penalty line moves out to mid-February 2027 rather than December 14. If it didn't, October 15 was your date and the 5%-a-month clock has been running since October 16.</p>
+  <div class="callout callout-amber">
+    <div class="label amber">The catch</div>
+    <p class="plain">Every one of those extensions is extra time to <em>file</em>, not extra time to <em>pay</em>. Interest and the failure-to-pay penalty have run from April 15, 2026 on anything you didn't pay then, wherever in the world you live.</p>
+  </div>
+
+  <h2 class="section-head">What the IRS sends next, and when</h2>
+  <p>Nothing dramatic happens the day you miss a deadline. What happens is a sequence of letters, and each one takes options off the table. Knowing where you are in it tells you how much time you actually have.</p>
+  <div class="table-scroll">
+  <table class="data-table">
+    <thead><tr><th>Notice</th><th>What it means</th><th>Your window</th></tr></thead>
+    <tbody>
+      <tr><td><a class="text-link" href="/cp59">CP59</a>, then CP516 / CP518</td><td>"We have no record of your return." The asking stage &mdash; no dollar amount proposed yet</td><td>No fixed clock. File as soon as you can</td></tr>
+      <tr><td>CP2566</td><td>The IRS has prepared a substitute return <em>for</em> you, using third-party income data and no deductions or credits</td><td>By the response date on the notice &mdash; file your own return instead</td></tr>
+      <tr><td><a class="text-link" href="/cp14">CP14</a></td><td>First bill and formal demand for payment once a balance is assessed</td><td>Generally 21 days (10 days if you owe $100,000 or more)</td></tr>
+      <tr><td>CP501, then CP503</td><td>Reminder notices, typically several weeks apart</td><td>See the date printed on each notice</td></tr>
+      <tr><td><a class="text-link" href="/cp504">CP504</a></td><td>Intent to levy &mdash; the IRS can take your state tax refund at this stage</td><td>30 days</td></tr>
+      <tr class="hot"><td><a class="text-link" href="/lt11">LT11</a> or Letter 1058</td><td>Final notice of intent to levy, with hearing rights. The last stop before wage and bank levies</td><td>30 days to request a Collection Due Process hearing (Form 12153) &mdash; this is the window you can't get back</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>The order is the usual progression rather than a legal requirement, and an account can skip or repeat a step. Filing your own return early in the sequence is almost always cheaper than letting the IRS compute the tax for you: a substitute return gives you the standard deduction and nothing else.</p>
 
   <h2 class="section-head">What to do in the next 48 hours</h2>
   <p>File your return. Even if you don't have everything. Even if you'll need to amend it later. The moment a return is filed, the failure-to-file penalty stops. The failure-to-pay penalty and interest continue until you pay &mdash; but the 5%/month penalty stops the day the return is filed.</p>
@@ -389,21 +477,48 @@ footer a{color:var(--gold);text-decoration:none}
     <p>"Now is not the moment where you're trying to get the perfect haircut. Don't try to get the hard part in and the fade lined up. Just grab a clipper and shave it. File something. You can amend later. Stop that penalty now."</p>
   </div>
   <ol class="step-list">
-    <li><span><strong>Check whether your deadline was postponed.</strong> If you live in a federally declared disaster area, your deadline may have moved. Counties in West Virginia, Indiana, Nebraska, Mississippi, Ohio and Washington currently have filing deadlines postponed to February 1, 2027 &mdash; including for 2025 returns on extension. Check the <a class="text-link" href="https://www.irs.gov/newsroom/tax-relief-in-disaster-situations" target="_blank" rel="noopener">IRS disaster relief list</a> for your county before you assume you're late.</span></li>
-    <li><span><strong>File your return now</strong> &mdash; e-file if you can, since it's fastest. Use last year's return as a template and gather what you have. An imperfect filed return beats a perfect unfiled one; you can fix errors later with Form 1040-X.</span></li>
-    <li><span><strong>Pay what you can today.</strong> Partial payment doesn't stop any penalty, but every dollar paid shrinks the base that the failure-to-pay penalty and interest are calculated on.</span></li>
+    <li><span><strong>Check whether your deadline was postponed.</strong> If you live in a federally declared disaster area, your deadline may have moved &mdash; and the list has grown twice in the past two weeks. Check the <a class="text-link" href="https://www.irs.gov/newsroom/tax-relief-in-disaster-situations" target="_blank" rel="noopener">IRS disaster relief list</a> for your county before you assume you're late. Relief is applied automatically from your address of record; if your records are in a covered county but you aren't, call IRS Special Services at 866-562-5227.</span></li>
+    <li><span><strong>E-file now if you can &mdash; the window closes Dec. 26.</strong> Use last year's return as a template and a wage and income transcript for the numbers. An imperfect filed return beats a perfect unfiled one; you can fix errors later with Form 1040-X. After Dec. 26, mail it certified.</span></li>
+    <li><span><strong>Pay what you can today.</strong> Partial payment doesn't stop any penalty, but every dollar paid shrinks the base that the failure-to-pay penalty and interest are calculated on &mdash; and that base gets more expensive on Jan. 1.</span></li>
     <li><span><strong>Set up a payment plan for the rest</strong> (options below). An approved plan generally keeps the IRS from levying while it's in effect and, if you filed on time, cuts the failure-to-pay penalty in half. Note the IRS won't approve a plan while you have unfiled returns &mdash; another reason to file first.</span></li>
     <li><span><strong>Watch for penalty relief.</strong> With a clean three-year record, your penalties may be waived automatically or on request (see the next section). If something outside your control caused the delay &mdash; serious illness, a disaster, a death in the family &mdash; ask for <a class="text-link" href="/irs-penalty-abatement">reasonable-cause relief</a>.</span></li>
     <li><span><strong>Don't forget your state return.</strong> State deadlines and penalties run separately from the IRS. Filing your federal return doesn't stop state penalties.</span></li>
   </ol>
 
-  <h2 class="section-head">Penalty relief: First Time Abate is being replaced</h2>
-  <p>In July 2026 the IRS announced <strong>Automatic Exemption from Penalty (AEP)</strong>, which replaces the long-standing First Time Abate (FTA) program. Under AEP, the IRS doesn't assess the failure-to-file or failure-to-pay penalty at all if you meet the three-year timely-compliance test &mdash; you no longer have to call and ask.</p>
+  <h2 class="section-head">Should you run your late return through AI first?</h2>
+  <p>This question now comes up in nearly every conversation about a rushed return, so it's worth answering with real numbers rather than a shrug. Romeo spoke about it at length in a November 18, 2026 AMA, drawing on cases from the previous few months.</p>
+  <h3 class="sub">Checking a finished return: be skeptical</h3>
+  <p>One of his clients took a completed personal return and pasted it straight into ChatGPT. The result was not encouraging.</p>
+  <div class="callout callout-red">
+    <div class="label red">Romeo Razi, CPA — AMA, November 18, 2026</div>
+    <p>"It came back with 18 points, in which 17 of them were hallucinations. And some of the hallucinations were respectable &mdash; 'hey, can you make your wife a real estate professional?' But then it had hallucinations like 'your CPA forgot to deduct the insurance on the rental.' And I'm like, the insurance is right there, deducted on the rental, right on the line."</p>
+  </div>
+  <p>One genuine point out of eighteen. On a late return that's a real risk: chasing seventeen phantom issues is exactly how a return that could have been filed on December 12 gets filed on December 20, on the wrong side of the 60-day line and into a third penalty month.</p>
+  <p>Romeo's two conditions before you try it at all:</p>
   <ul>
-    <li><strong>Who it covers:</strong> original returns starting with tax year 2025 (the returns due in 2026), and quarterly returns from 2026 on.</li>
-    <li><strong>Who qualifies:</strong> taxpayers with no penalties (other than the estimated tax penalty) in the prior three years, or whose earlier penalties were removed for reasonable cause or IRS error.</li>
+    <li><strong>Decide about privacy first.</strong> You're handing over your Social Security number and your whole financial picture. His framing: how much privacy do you want, and which AI are you using? If you're on an enterprise plan that says your data is secure, that's a judgment you're making, not a fact the model can prove to you.</li>
+    <li><strong>Give it the context, not just the return.</strong> His suggestion is to set up a persistent project or artifact that holds your actual situation &mdash; the business, the entities, your goals, the tax positions that should be in play &mdash; and have <em>that</em> check the return. A model reading a bare 1040 with no context invents the context, which is where the seventeen came from.</li>
+  </ul>
+  <h3 class="sub">Checking the books behind the return: much more promising</h3>
+  <p>Where Romeo is positive about AI is one layer down, on the bookkeeping that feeds the return. Two cases from last autumn:</p>
+  <ul>
+    <li><strong>The bookkeeper who stole $1 million.</strong> An e-commerce owner came to him in September needing four years of S corporation and personal returns amended. His bookkeeper of ten years had died suddenly; the replacement found odd entries in a merchant account. The owner connected ChatGPT to QuickBooks through an MCP connection and worked back through ten years of books with increasingly specific prompts. The bookkeeper had set up fake LLCs and taken roughly $8,000 to $10,000 a month &mdash; small enough never to trip an alarm, and a little over $1 million in total. He now runs the AI as a standing background check against his current bookkeeper, with alerts on material changes in QuickBooks.</li>
+    <li><strong>The $300,000 phantom profit.</strong> A Las Vegas used car dealer's June return showed about half a million dollars of income, and he told Romeo it didn't feel right. Inventory was the swing factor. In September the bookkeeper connected QuickBooks to Claude through an MCP connection and went through the vehicle purchases and sales booked by the in-house clerk. The clerk had been double-counting inventory. Income was overstated by about <strong>$300,000</strong>.</li>
+  </ul>
+  <div class="callout callout-gold">
+    <div class="label gold">Romeo Razi, CPA — AMA, November 18, 2026</div>
+    <p>"More and more business owners should be using AI with their books in order to evaluate what their bookkeeper is doing. My suggestion would be to do it with somebody that is not your bookkeeper. When I find out there's fraud or theft in a company, it's almost always the office manager or the bookkeeper &mdash; or whoever has the bookkeeping controls in the business."</p>
+  </div>
+  <p>If you're staring at a late return, that second case is the one to notice. An overstated balance means overstated penalties, because every charge on this page is a percentage of unpaid <em>tax</em>. File now to stop the 5%, then check the books. If the number was wrong, Form 1040-X recovers both the tax and the penalties computed on it.</p>
+
+  <h2 class="section-head">Penalty relief: First Time Abate is being replaced</h2>
+  <p>In July 2026 the IRS announced <strong>Automatic Exemption from Penalty (AEP)</strong>, which replaces the long-standing First Time Abate (FTA) program. Under AEP, the IRS doesn't assess the failure-to-file, failure-to-pay or failure-to-deposit penalty at all if you meet the three-year timely-compliance test &mdash; you no longer have to call and ask, and the IRS sends a letter confirming the relief was applied.</p>
+  <ul>
+    <li><strong>Who it covers:</strong> original returns starting with tax year 2025 (the returns due in 2026), and quarterly returns from 2026 on. Listed forms include the 1040, 1065 and 1120, the payroll series (940, 941, 943, 944, 945) and Form CT-1.</li>
+    <li><strong>Who qualifies:</strong> taxpayers who filed the same return type on time for the prior three years (or twelve consecutive quarters) and had no penalty assessed in that period other than the estimated tax penalty &mdash; or whose earlier penalties were removed for reasonable cause or IRS error.</li>
     <li><strong>Transition catch:</strong> during the changeover, some eligible taxpayers will still get a penalty notice for 2025 returns. If that's you, you can still call the IRS and request First Time Abate. AEP fully replaces FTA for returns originally due on or after January 1, 2027.</li>
-    <li><strong>What it doesn't cover:</strong> the tax itself and interest. Interest is only reduced when the penalty it was charged on is removed.</li>
+    <li><strong>One to think about before you use it:</strong> as of December 2026 the IRS has not published a process for swapping an exemption already granted under AEP for reasonable-cause relief instead. If you have a genuine reasonable-cause story for this year and expect another rough year ahead, that's worth a conversation before you let an automatic waiver absorb it.</li>
+    <li><strong>What it doesn't cover:</strong> the tax itself and interest. Interest is only reduced when the penalty it was charged on is removed. Event-based filers and the Daily Delinquency Penalty are excluded.</li>
   </ul>
   <p>Full details: <a class="text-link" href="/irs-automatic-penalty-relief">our AEP guide</a>.</p>
 
@@ -437,13 +552,20 @@ footer a{color:var(--gold);text-decoration:none}
   <table class="data-table">
     <thead><tr><th>Date</th><th>What it means</th></tr></thead>
     <tbody>
-      <tr><td>December 14, 2026</td><td>Last day to file an extended 2025 return without triggering the $525 minimum late-filing penalty</td></tr>
+      <tr class="hot"><td>December 14, 2026</td><td>Last day to file an extended 2025 return without crossing the 60-day line and triggering the $525 minimum late-filing penalty</td></tr>
+      <tr><td>December 15, 2026</td><td>Filing deadline for taxpayers abroad who were granted the discretionary additional two-month extension</td></tr>
+      <tr class="hot"><td>December 26, 2026</td><td>IRS e-file closes at 11:59 a.m. ET until late January 2027. Paper only after this</td></tr>
+      <tr><td>January 1, 2027</td><td>IRS interest rises from 7% to 8% a year, compounded daily (IR-2026-144)</td></tr>
+      <tr><td>January 7, 2027</td><td>Postponed deadline for covered taxpayers in Knox County, Nebraska</td></tr>
       <tr><td>January 15, 2027</td><td>Q4 2026 estimated tax payment due (self-employed, investors, anyone without enough withholding)</td></tr>
-      <tr><td>February 1, 2027</td><td>Postponed filing and payment deadline for taxpayers in covered disaster counties (WV, IN, NE, MS, OH, WA and others)</td></tr>
+      <tr><td>February 1, 2027</td><td>Postponed filing and payment deadline for covered disaster counties in Texas, Ohio, Wisconsin, West Virginia, Indiana, Mississippi, Washington and others. Also the date employers must send W-2s and many 1099s</td></tr>
+      <tr><td>February 4, 2027</td><td>Postponed deadline for covered disaster areas in Alabama and New Mexico</td></tr>
       <tr><td>April 15, 2027</td><td>2026 returns due &mdash; and the last day to claim a refund on a 2023 return</td></tr>
+      <tr><td>May 3, 2027</td><td>Postponed deadline for 40 covered Florida counties across three rounds of storm relief</td></tr>
     </tbody>
   </table>
   </div>
+  <p>Disaster lists change weekly. Confirm your own county on the <a class="text-link" href="https://www.irs.gov/newsroom/tax-relief-in-disaster-situations" target="_blank" rel="noopener">IRS disaster relief page</a> rather than relying on any summary, including this one.</p>
 
   <div class="callout callout-gold">
     <div class="label gold">Romeo Razi, CPA &mdash; to <a href="https://money.usnews.com/money/personal-finance/taxes/articles/beating-the-irs-how-to-dodge-the-surge-penalty" target="_blank" rel="noopener" style="color:inherit">U.S. News &amp; World Report</a>, September 2024</div>
@@ -456,31 +578,49 @@ footer a{color:var(--gold);text-decoration:none}
     <div class="label gold">Romeo Razi, CPA — Missed Deadline Video</div>
     <p>"In the last three weeks of tax season, I had three different people contact me. One hadn't filed for three years. One hadn't filed for five years. The other hadn't filed trust returns for four years. I was able to help all three of those people. People always talk about their highs. They never talk about their lows. This is more common than you think."</p>
   </div>
-  <p>The IRS generally requires the <strong>last 6 years</strong> of returns to consider you in compliance &mdash; not every year back to the beginning. Two warnings: if you don't file, the IRS can file a substitute return for you with no deductions or credits, and any refunds older than 3 years are lost. See <a class="text-link" href="/havent-filed-taxes">Haven't filed in years</a> and <a class="text-link" href="/cp59">CP59 unfiled returns</a> for the full strategy.</p>
+  <p>The IRS generally requires the <strong>last 6 years</strong> of returns to consider you in compliance &mdash; not every year back to the beginning. Three warnings: if you don't file, the IRS can file a substitute return for you with no deductions or credits; any refunds older than 3 years are lost; and only the last three tax years can be e-filed, so older years are paper regardless of the season. See <a class="text-link" href="/havent-filed-taxes">Haven't filed in years</a> and <a class="text-link" href="/cp59">CP59 unfiled returns</a> for the full strategy.</p>
+  <div class="callout callout-green">
+    <div class="label green">On the question nobody asks out loud</div>
+    <p class="plain">Willful failure to file is a misdemeanor under IRC 7203, carrying up to a year and a fine for each year not filed &mdash; but it requires the government to prove you knew you had to file and chose not to. Disorganization, overwhelm and not having the money are not willfulness, and very few failure-to-file cases are ever prosecuted. The single strongest thing you can do is file voluntarily, before the IRS contacts you.</p>
+  </div>
 
   <div style="margin:3rem 0;padding:1.6rem 1.8rem;background:rgba(201,168,76,0.07);border:1px solid #d9cdb8;border-left:4px solid #c9a84c;border-radius:0 6px 6px 0">
     <h2 style="font-family:'Cormorant Garamond',Georgia,serif;font-size:1.55rem;font-weight:700;color:#1a1410;margin:0 0 0.75rem;border:none;padding:0">Sources, and how this guide was researched</h2>
-    <p style="font-size:15px;color:#4a3f32;line-height:1.7;margin:0 0 0.75rem">Written by Romeo Razi, CPA &mdash; a former IRS Tax Examiner in the Individual &amp; Employment Tax Division who handled these situations from the government's side before representing taxpayers in 15+ years of private practice (10,000+ returns). Penalty math, interest rates and payment-plan thresholds come from these primary sources:</p>
+    <p style="font-size:15px;color:#4a3f32;line-height:1.7;margin:0 0 0.75rem">Written by Romeo Razi, CPA &mdash; a former IRS Tax Examiner in the Individual &amp; Employment Tax Division who handled these situations from the government's side before representing taxpayers in 15+ years of private practice (10,000+ returns). The client cases in the AI section come from his November 18, 2026 AMA. Penalty math, interest rates, filing windows and payment-plan thresholds come from these primary sources:</p>
     <ul style="font-size:15px;color:#4a3f32;line-height:1.7;padding-left:1.25rem;margin:0 0 0.75rem">
-      <li><a href="https://www.irs.gov/payments/failure-to-file-penalty" target="_blank" rel="noopener" style="color:#8a6e2f">IRS: Failure to File penalty</a> &mdash; 5%/month rate and the $525 minimum for returns due in 2026</li>
+      <li><a href="https://www.irs.gov/payments/failure-to-file-penalty" target="_blank" rel="noopener" style="color:#8a6e2f">IRS: Failure to File penalty</a> &mdash; 5%/month rate and the minimum after 60 days</li>
+      <li><a href="https://www.irs.gov/taxtopics/tc653" target="_blank" rel="noopener" style="color:#8a6e2f">IRS Topic no. 653</a> &mdash; the $525 minimum for returns required to be filed in 2026</li>
       <li><a href="https://www.irs.gov/payments/failure-to-pay-penalty" target="_blank" rel="noopener" style="color:#8a6e2f">IRS: Failure to Pay penalty</a> &mdash; 0.5%/month, 0.25% on a payment plan, 1% after levy notice</li>
-      <li><a href="https://www.irs.gov/newsroom/interest-rates-remain-the-same-for-the-fourth-quarter-of-2026" target="_blank" rel="noopener" style="color:#8a6e2f">IRS: Interest rates for Q4 2026 (IR-2026-98)</a> &mdash; 7% compounded daily</li>
-      <li><a href="https://www.irs.gov/newsroom/irs-simplifies-penalty-relief-introduces-automatic-process-for-eligible-taxpayers" target="_blank" rel="noopener" style="color:#8a6e2f">IRS: Automatic Exemption from Penalty announcement</a> &mdash; AEP replacing First Time Abate</li>
+      <li><a href="https://www.irs.gov/payments/quarterly-interest-rates" target="_blank" rel="noopener" style="color:#8a6e2f">IRS: Quarterly interest rates</a> &mdash; 7% in Q1, 6% in Q2, 7% in Q3 and Q4 of 2026</li>
+      <li><a href="https://www.irs.gov/newsroom/interest-rates-remain-the-same-for-the-fourth-quarter-of-2026" target="_blank" rel="noopener" style="color:#8a6e2f">IRS: Interest rates for Q4 2026</a> and the Nov. 24, 2026 announcement (IR-2026-144, Rev. Rul. 2026-25) raising the rate to 8% for Q1 2027</li>
+      <li><a href="https://www.irs.gov/payments/administrative-penalty-relief" target="_blank" rel="noopener" style="color:#8a6e2f">IRS: Administrative penalty relief</a> &mdash; AEP coverage, the three-year test and the FTA transition</li>
+      <li><a href="https://www.irs.gov/e-file-providers/modernized-e-file-operational-status" target="_blank" rel="noopener" style="color:#8a6e2f">IRS: Modernized e-File operational status</a> &mdash; the December 26, 2026 shutdown and January 2027 reopening</li>
+      <li><a href="https://www.law.cornell.edu/cfr/text/26/301.7502-1" target="_blank" rel="noopener" style="color:#8a6e2f">26 CFR 301.7502-1</a> &mdash; timely mailing, certified mail, and a late-filed return deemed filed on its postmark date</li>
+      <li><a href="https://www.irs.gov/pub/irs-pdf/f4852.pdf" target="_blank" rel="noopener" style="color:#8a6e2f">IRS Form 4852</a> &mdash; substitute for a missing W-2 or 1099-R</li>
       <li><a href="https://www.irs.gov/payments/payment-plans-installment-agreements" target="_blank" rel="noopener" style="color:#8a6e2f">IRS: Payment plans</a> &mdash; short-term and long-term thresholds</li>
       <li><a href="https://www.irs.gov/passports" target="_blank" rel="noopener" style="color:#8a6e2f">IRS: Passport certification</a> &mdash; $66,000 seriously delinquent threshold for 2026</li>
-      <li><a href="https://www.irs.gov/newsroom/tax-relief-in-disaster-situations" target="_blank" rel="noopener" style="color:#8a6e2f">IRS: Tax relief in disaster situations</a> &mdash; postponed deadlines by county</li>
+      <li><a href="https://www.irs.gov/newsroom/tax-relief-in-disaster-situations" target="_blank" rel="noopener" style="color:#8a6e2f">IRS: Tax relief in disaster situations</a> &mdash; postponed deadlines by county, updated through Dec. 7, 2026</li>
+      <li><a href="https://www.irs.gov/newsroom/irs-reminder-get-ready-now-for-2027-filing-season" target="_blank" rel="noopener" style="color:#8a6e2f">IRS: Get Ready for the 2027 filing season (IR-2026-149)</a> &mdash; Dec. 7, 2026</li>
     </ul>
-    <p style="font-size:14px;color:#7a6e60;line-height:1.65;margin:0">Every figure and deadline above was checked against these primary sources on October 26, 2026. Tax rules change; confirm current guidance at the linked source (or <a href="/#contact" style="color:#8a6e2f">ask us directly</a>) before acting.</p>
+    <p style="font-size:14px;color:#7a6e60;line-height:1.65;margin:0">Every figure and deadline above was checked against these primary sources on December 10, 2026. Tax rules change; confirm current guidance at the linked source (or <a href="/#contact" style="color:#8a6e2f">ask us directly</a>) before acting.</p>
   </div>
 
   <h2 class="section-head">Frequently asked questions &mdash; missed tax deadline</h2>
   <div class="faq-item">
     <div class="faq-q">What happens if I miss the tax deadline?</div>
-    <div class="faq-a">If you owe tax, the IRS charges a failure-to-file penalty of 5% of the unpaid tax per month (maximum 25%), a failure-to-pay penalty of 0.5% per month (maximum 25%), and interest at 7% per year compounded daily (Q4 2026). When both penalties apply in the same month the combined charge is 5%. If you're owed a refund, there's no penalty, but you must file within 3 years to claim it.</div>
+    <div class="faq-a">If you owe tax, the IRS charges a failure-to-file penalty of 5% of the unpaid tax per month (maximum 25%), a failure-to-pay penalty of 0.5% per month (maximum 25%), and interest at 7% per year compounded daily, rising to 8% on January 1, 2027. When both penalties apply in the same month the combined charge is 5%. If you're owed a refund, there's no penalty, but you must file within 3 years to claim it.</div>
   </div>
   <div class="faq-item">
     <div class="faq-q">I missed the October 15 extension deadline. What happens now?</div>
-    <div class="faq-a">The extension only protected you from the failure-to-file penalty through October 15, 2026. Starting October 16, the 5%-per-month penalty applies to any unpaid tax. File by December 14, 2026 to avoid the minimum penalty (lesser of $525 or 100% of the unpaid tax) that applies to returns more than 60 days late. The failure-to-pay penalty and interest have been running since April 15.</div>
+    <div class="faq-a">The extension only protected you from the failure-to-file penalty through October 15, 2026. Starting October 16, the 5%-per-month penalty applies to any unpaid tax. File by December 14, 2026 to stay within 60 days; from December 15 the penalty can't be less than the lesser of $525 or 100% of the unpaid tax, and from December 16 a third penalty month begins. The failure-to-pay penalty and interest have been running since April 15.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q">Can I still e-file a late 2025 return?</div>
+    <div class="faq-a">Only until 11:59 a.m. Eastern on Saturday, December 26, 2026, when the IRS shuts down Modernized e-File for the annual changeover. Individual returns can't be e-filed again until the system reopens in late January 2027. After December 26 a late return goes in on paper, and the shutdown doesn't pause penalties or interest. Because a late-filed paper return is treated as filed on its postmark date, certified mail is worth the few dollars.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q">Is the minimum late-filing penalty $525 or $535?</div>
+    <div class="faq-a">It depends on the year the return was due, not the year you file. The floor is indexed under IRC 6651(j): $525 for returns required to be filed in 2026 (which covers 2025 returns, including those extended to October 15, 2026), $535 for returns required to be filed in 2027, and $555 for 2028. And it is a floor, not a flat fee &mdash; the penalty is the larger of the monthly calculation and the lesser of that dollar figure or 100% of your unpaid tax.</div>
   </div>
   <div class="faq-item">
     <div class="faq-q">What is the penalty for filing taxes late if I don't owe anything?</div>
@@ -491,20 +631,40 @@ footer a{color:var(--gold);text-decoration:none}
     <div class="faq-a">Partly. A valid extension (Form 4868) protects you from the failure-to-file penalty until October 15. It never extended the time to pay &mdash; if you owed tax, the failure-to-pay penalty and interest have run since April 15 on whatever you didn't pay by then.</div>
   </div>
   <div class="faq-item">
+    <div class="faq-q">I live abroad. Was October 15 really my deadline?</div>
+    <div class="faq-a">Maybe not. Taxpayers out of the country get an automatic two-month extension to June 15, reach October 15 with Form 4868, and may request a further discretionary two months to December 15 by writing to the IRS by the extended due date, as described in Publication 54. If the IRS granted it, your 2025 return isn't late until December 16 and the 60-day line falls in mid-February 2027. Either way, it's extra time to file, not to pay.</div>
+  </div>
+  <div class="faq-item">
     <div class="faq-q">Can I just pay without filing?</div>
     <div class="faq-a">Paying shrinks what penalties and interest are calculated on, but only filing stops the failure-to-file penalty, which is ten times larger per month than the failure-to-pay penalty. File first, then pay what you can and set up a payment plan for the rest.</div>
   </div>
   <div class="faq-item">
+    <div class="faq-q">What if I don't have my W-2s and 1099s?</div>
+    <div class="faq-a">You don't need the paper forms. Your IRS Individual Online Account carries a free wage and income transcript listing every W-2, 1099 and other information return filed under your Social Security number for the current year and nine prior years. If a W-2 or 1099-R genuinely can't be obtained, Form 4852 lets you substitute figures from pay stubs with an explanation of your efforts to get the real form. Transcripts don't show state withholding, so you may still need the actual W-2 for a state return.</div>
+  </div>
+  <div class="faq-item">
     <div class="faq-q">Will the IRS waive my late filing penalty?</div>
-    <div class="faq-a">Possibly. Starting with 2025 returns, the IRS is phasing in Automatic Exemption from Penalty (AEP), which waives failure-to-file and failure-to-pay penalties automatically if you have a clean three-year record. During the transition you may still get a penalty notice &mdash; if so, call and request First Time Abate. If you don't qualify, request <a class="text-link" href="/irs-penalty-abatement">reasonable-cause relief</a>.</div>
+    <div class="faq-a">Possibly. Starting with 2025 returns, the IRS is phasing in Automatic Exemption from Penalty (AEP), which waives failure-to-file, failure-to-pay and failure-to-deposit penalties automatically if you filed the same return type on time for the prior three years, with a confirming letter rather than a request. During the transition you may still get a penalty notice &mdash; if so, call and request First Time Abate. If you don't qualify, request <a class="text-link" href="/irs-penalty-abatement">reasonable-cause relief</a>.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q">What notices will the IRS send, and when?</div>
+    <div class="faq-a">If the IRS has no return from you, the non-filer letters come first: CP59, then CP516 or CP518, and eventually CP2566, in which the IRS proposes the tax itself from third-party data. Once a balance is assessed the collection stream runs CP14 (the first bill, generally 21 days), then CP501 and CP503 reminders, then CP504 (intent to levy your state refund), then LT11 or Letter 1058 &mdash; the final notice, which starts a 30-day clock to request a Collection Due Process hearing before the IRS can levy wages or bank accounts.</div>
   </div>
   <div class="faq-item">
     <div class="faq-q">What if I make a mistake on a rushed return?</div>
-    <div class="faq-a">File an amended return (Form 1040-X) to correct it. Filing an imperfect return now and amending later is usually the right strategy, because the original filing is what stops the failure-to-file penalty. Don't let perfectionism cost you months at 5% a month.</div>
+    <div class="faq-a">File an amended return (Form 1040-X) to correct it. Filing an imperfect return now and amending later is usually the right strategy, because the original filing is what stops the failure-to-file penalty. Amending can also cut the balance the penalties are computed on, if the rushed numbers overstated your income. Don't let perfectionism cost you months at 5% a month.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q">Should I run my late return through ChatGPT or Claude to check it?</div>
+    <div class="faq-a">With care. Romeo had a client paste a finished personal return into ChatGPT: it returned 18 points, of which 17 were hallucinations &mdash; including a claim that rental insurance had been left out when it was deducted on the face of the return. Decide first how comfortable you are handing an AI provider your Social Security number and full financial picture; then, if you proceed, give the model your whole situation and goals rather than a bare return, so it has something real to check against. He's far more positive about pointing AI at bookkeeping records, where he's seen it surface both embezzlement and a $300,000 overstatement of income.</div>
+  </div>
+  <div class="faq-item">
+    <div class="faq-q">Can I go to jail for filing late?</div>
+    <div class="faq-a">Almost certainly not for an ordinary late return. Willful failure to file is a misdemeanor under IRC 7203, carrying up to a year and a fine for each year not filed, but it requires proof that you knew you had to file and deliberately didn't. Negligence, overwhelm and inability to pay are not willfulness, and very few failure-to-file cases are prosecuted. Filing voluntarily, before the IRS contacts you, is the strongest step you can take.</div>
   </div>
   <div class="faq-item">
     <div class="faq-q">What is the estimated tax underpayment penalty?</div>
-    <div class="faq-a">It's a separate charge for not paying enough during the year through withholding or quarterly estimates, calculated on Form 2210 at the IRS underpayment rate (7% in Q4 2026). You generally avoid it if you paid at least 90% of this year's tax or 100% of last year's tax (110% if your prior-year AGI was over $150,000). It applies even if you filed on time.</div>
+    <div class="faq-a">It's a separate charge for not paying enough during the year through withholding or quarterly estimates, calculated on Form 2210 at the IRS underpayment rate (7% in Q4 2026, 8% from January 1, 2027). You generally avoid it if you paid at least 90% of this year's tax or 100% of last year's tax (110% if your prior-year AGI was over $150,000). It applies even if you filed on time.</div>
   </div>
   <div class="faq-item">
     <div class="faq-q">Can I lose my passport for missing the tax deadline?</div>
